@@ -1,0 +1,16 @@
+# Preserve byte hashes recorded by the experiments, including original line endings.
+src/pong_rl/*.py -text diff
+configs/*.json -text diff
+results/runs/**/*.json -text diff
+results/runs/**/*.jsonl -text diff
+results/runs/**/*.csv -text diff
+results/runs/**/*.yaml -text diff
+*.npz binary
+*.gif binary
+*.pdf binary
+*.png binary
+scripts/defensa.py -text diff
+results/defensa/**/*.json -text diff
+results/defensa/**/*.jsonl -text diff
+results/defensa/**/*.csv -text diff
+results/defensa/**/*.yaml -text diff

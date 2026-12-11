@@ -1,0 +1,4 @@
+pilot-vanilla-31 30000 verified
+pilot-vanilla-32 30000 verified
+pilot-vanilla-33 30000 verified
+Training source SHA-256 8e7b5a0bb4b3b4b75b757f49b265e8d5c75fbc95c650386db9eb5d8ba7cc11a5

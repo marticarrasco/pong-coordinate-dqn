@@ -1,0 +1,6 @@
+{
+  "policy": "results/runs/main-recent-103/policy.npz",
+  "seed": 90000,
+  "points": 100,
+  "policy_sha256": "a929068bca4c1f94c344d8d05514af8e5a86aa0f2c156cdb309e7f4d16f3ba62"
+}

@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+  font-family: Consolas, "Courier New", monospace;
+  background: #000;
+  color: #fff;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #000; }
+main { display: flex; flex-direction: column; width: 100%; height: 100svh; }
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 0 0 48px;
+  min-width: 0;
+  padding: 0 16px;
+  border-bottom: 1px solid #fff;
+}
+h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .12em; }
+.score { display: flex; gap: 12px; font-size: 18px; }
+.controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+label, footer, #status { font-size: 12px; }
+select, button {
+  border: 1px solid #fff;
+  border-radius: 0;
+  padding: 5px 8px;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+button { cursor: pointer; }
+button:hover, select:hover { background: #fff; color: #000; }
+button:focus-visible, select:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+select { max-width: min(270px, 30vw); }
+#status { min-width: 88px; text-align: right; }
+.stage { flex: 1 1 auto; min-height: 0; width: 100%; }
+canvas { display: block; width: 100%; height: 100%; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: 0 0 25px; padding: 5px 16px; border-top: 1px solid #fff; }
+footer a { color: #fff; text-underline-offset: 2px; }
+footer a:hover { background: #fff; color: #000; }
+
+@media (max-width: 700px) {
+  .bar { flex-basis: 86px; flex-wrap: wrap; gap: 5px 12px; padding: 5px 10px; }
+  h1 { font-size: 15px; }
+  .score { font-size: 15px; }
+  .controls { order: 3; width: 100%; margin: 0; }
+  .controls label, .controls button, .controls select { font-size: 10px; }
+  .controls select { max-width: none; flex: 1; }
+  #status { margin-left: auto; font-size: 10px; }
+  footer { padding-left: 10px; font-size: 10px; }
+}

@@ -1,0 +1,2 @@
+2026-12-08T09:00:41.843750+00:00 start ['C:\\Users\\marti\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', '-m', 'pong_rl', 'train', 'configs/smoke.json', 'results/runs/smoke-17']
+2026-12-08T09:00:43.530884+00:00 completed

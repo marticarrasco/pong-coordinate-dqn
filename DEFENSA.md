@@ -1,0 +1,9 @@
+# Protocolo de la continuación matemática · 10 de diciembre de 2026
+
+**Pregunta.** ¿Se puede decidir, justo antes de mover la pala, qué acciones conservan la posibilidad de devolver el siguiente tiro? ¿Cuántas derrotas se transforman en victorias o en puntos sin resolver al imponer esa condición a la DQN base?
+
+**Intervención.** Misma física y rival que en el estudio original. Durante un vuelo hacia la izquierda se predice el paso y la altura del contacto. Solo se corrige si el contacto ocurrirá a tiempo (inclusive el paso 300), aún hay una acción viable y la propuesta perdería la posibilidad de devolver. Se elige el mayor valor Q entre las acciones viables, con el mismo desempate que la red. Si el conjunto es vacío se registra el caso y se ejecuta la propuesta. Se permite a la intervención conocer el modelo y los pasos restantes. Se mantienen los cinco pesos finales del estudio anterior.
+
+**Contraste fijado antes de ejecutar.** Los dos modos juegan los mismos 200 saques nuevos (120000–120199) por modelo. Piloto de ingeniería separado, 119990–119994. Se conservan todos los resultados y semillas. Variable principal: derrotas en 200 puntos por modelo. Secundarias: victorias, límites, destino emparejado de las derrotas, correcciones por punto y pasos que faltaban en la primera pérdida de viabilidad. Media de diferencias dentro de semilla y DE muestral descriptiva. Un mismo saque se reutiliza para cinco redes. No se introducirán más variantes mediante selección por resultado.
+
+**Pruebas refutables.** Comparar la máscara con la enumeración de acciones del simulador para horizontes cortos. En el régimen físico actual se predice cero derrotas filtradas y coincidencia de las trayectorias que antes acababan en victoria o límite. Si se observa una discrepancia se guardará el caso y se distinguirá error de implementación de contraejemplo matemático. Se congelan los parámetros, no el sentido de las conclusiones.

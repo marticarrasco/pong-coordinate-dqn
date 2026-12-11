@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coordinate-pong"
+version = "1.0.0"
+description = "Reproducible coordinate-based deep Q-learning in Pong"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "torch>=2.2", "matplotlib>=3.8", "filelock>=3", "pillow>=10"]
+
+[project.scripts]
+pong-rl = "pong_rl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pong_rl = ["web_assets/*.html", "web_assets/*.css", "web_assets/*.js"]
+
+

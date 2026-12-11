@@ -1,0 +1,7 @@
+4803 parameter values matched exactly
+results\runs\main-vanilla-101\config.yaml matched b35b80f6368a4cbd69871856a2dd53966cee0cec4ca0998ae5564cda8e022c0e
+results\runs\main-vanilla-101\metrics.jsonl matched 5282515d77b352ed8d8cc51c95571d1bde23d57d6fee1adaee7529e820ef6195
+results\runs\main-vanilla-101\evaluation.csv matched 80034cb325bfbeec8386971c9b767cf6bb6603f88e02ef5e0a5075ed7e3ba19d
+results\runs\main-vanilla-101-test\evaluation.csv matched 7e08e9955b3987b9eb81b39f347ee952ff05bacd2619c8a01ea226d8b96059dd
+Clean regenerated analysis files: ['conditions.csv', 'controls.json', 'first-flight.json', 'held-out.pdf', 'held-out.png', 'learning.csv', 'learning.pdf', 'learning.png', 'lineage.json', 'seeds.csv']
+All analysis files, figure PDFs and TeX table files matched byte for byte.

@@ -1,0 +1,36 @@
+\section{Qué se compara y cómo se cuenta una victoria}
+\subsection{Cuatro maneras de entrenar y dos reglas de referencia}
+La pregunta experimental tiene dos partes. Primero, ¿qué consigue la red en saques que no se utilizaron para elegir los parámetros? Segundo, ¿qué cambia si se modifica una sola pieza del procedimiento? Se construyeron cuatro condiciones:
+\begin{description}
+\item[DQN base.] Emplea la memoria uniforme, la copia periódica de los pesos y la exploración decreciente descritas arriba.
+\item[Objetivo en línea.] En \eqref{eq:objetivo} se usa la red en línea para estimar el mejor valor siguiente. Se sigue deteniendo el gradiente en el objetivo. Desaparece el retraso entre los pesos que predicen y los que proporcionan la referencia.
+\item[Lote reciente.] Cada ajuste usa las últimas 64 transiciones consecutivas. Se conservan el tamaño del lote y el número de ajustes. Dos lotes sucesivos separados por cuatro pasos comparten 60 filas.
+\item[Exploración fija.] Se mantiene $\epsilon=0{,}20$ durante todo el entrenamiento. Cambian tanto el momento de explorar como la cantidad total de exploración.
+\end{description}
+Para interpretar la escala de resultados se evaluaron además dos jugadores sin entrenamiento. Uno elige uniformemente entre las tres acciones. El otro, el \emph{seguidor}, mueve la pala izquierda hacia la altura actual de la pelota y se queda quieto si el error vertical no supera medio paso de pala, $0{,}0375$. Este seguidor es un \emph{jugador de comparación}. El oponente de la derecha sigue siendo el mismo descrito en la sección~\ref{sec:modelo} en todos los ensayos.
+
+\subsection{Semillas, saques y separación entre desarrollo y prueba}
+Una ejecución de entrenamiento incluye la inicialización de la red, los saques, la exploración y el muestreo de la memoria. Repetirla con otra semilla produce otro jugador. Los saques de evaluación, en cambio, examinan un jugador cuyos pesos ya están fijados. Esta distinción determina cuántas repeticiones independientes hay del entrenamiento.
+\begin{center}\small
+\begin{tabular}{p{.17\linewidth}p{.30\linewidth}p{.43\linewidth}}
+\toprule
+Fase & Presupuesto & Función de los datos\\\midrule
+Piloto & 3 semillas (31--33), 30\,000 pasos cada una & Medir coste y variación antes de cerrar el diseño.\\
+Desarrollo & 30 saques (2000--2029), cada 5000 pasos y al inicio & Observar la evolución de cada red con las mismas posiciones iniciales.\\
+Prueba final & 100 saques (90000--90099) por jugador & Medir el rendimiento del último modelo de cada ejecución, sin elegir el mejor instante.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Los tres pilotos ganaron respectivamente 18, 19 y 19 de 30 puntos al final; quedaron sin resolver 7, 10 y 11. Cada piloto tardó entre 9,2 y 10,2 segundos, con evaluación y guardado incluidos. A continuación se fijó un presupuesto doble y cinco semillas (101--105) por condición. Se completaron $4\times5=20$ entrenamientos, en total $1\,200\,000$ pasos de juego. Cada semilla se reutiliza en las cuatro condiciones para comparar pares que parten de la misma inicialización. Sus trayectorias pueden separarse en cuanto cambian las decisiones. La selección de la última red y la del modelo 101 para la demostración quedaron fijadas antes de consultar la prueba final.
+
+\subsection{Tres lecturas del mismo marcador}
+Sean $W$ los puntos ganados, $L$ los perdidos y $C$ los interrumpidos por el límite. En $N=W+L+C$ saques se calculan
+\begin{equation}
+ w=\frac{W}{N},\qquad
+ \bar r=\frac{W-L}{N},\qquad
+ c=\frac{C}{N}.
+ \label{eq:metricas}
+\end{equation}
+Aquí $w$ es la fracción ganada, $\bar r$ es la recompensa media por punto y $c$ es la fracción sin resolver. Para calcular $\bar r$ se suma la recompensa final de cada punto \emph{sin descuento}. Por convenio, una partida agrupa diez saques consecutivos y se gana si dentro del grupo hay más victorias que derrotas. Un empate permanece en el denominador de partidas. La agrupación permite describir el marcador y no influye en la política.
+
+La red de referencia con semilla 101 ganó 65 puntos, perdió 7 y llegó al límite en 28. Por \eqref{eq:metricas}, ganó el $65/100=65\,\%$, tuvo recompensa media $(65-7)/100=0{,}58$ y dejó sin resolver el $28\,\%$. Su primer saque es el de la figura~\ref{fig:saque}; vale una victoria de esas 65. El retorno descontado $0{,}5309$ que calculamos para ese saque cumple otra función: valorar una decisión según la distancia temporal al tanto.

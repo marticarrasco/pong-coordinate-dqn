@@ -1,0 +1,95 @@
+\section{Continuación: ¿en qué decisión se pierde un punto?}\label{sec:defensa}
+
+En el paso 201 de un nuevo saque de prueba, la red 101 pide quedarse quieta. La pelota está a media pista. Aún faltan diez pasos para que llegue a la izquierda; sin embargo, quedarse quieta una sola vez hace inevitable encajar el tanto. ¿Cómo saberlo \emph{antes} de ver el desenlace? Estudiaremos primero la geometría del vuelo, después las posiciones alcanzables de la pala y, finalmente, qué sucede al corregir únicamente decisiones como esta.
+
+\subsection{Predecir la altura de llegada}
+Cuando $u=-1$, la pelota ya viaja hacia la izquierda. Hasta llegar a esa pala, ninguna acción del jugador puede cambiar su vuelo. En aritmética real, el tiempo de llegada, en pasos, es $t_c=x/0{,}055$. Si la pelota llega entre dos instantes enteros, el jugador también puede mover la pala al comienzo del último paso. Por eso dispone de $n=\max(1,\lceil t_c\rceil)$ decisiones. Para calcular la altura tras los rebotes verticales, imaginemos que prolongamos la pista con copias reflejadas. En esa pista extendida la altura sigue una recta. Al replegarla sobre $[0,1]$ resulta
+\begin{equation}
+ F(z)=1-\big|1-(z\bmod 2)\big|,\qquad
+ Y=F(y+0{,}070\,v\,t_c).
+ \label{eq:vuelo}
+\end{equation}
+El resto se toma en $[0,2)$, incluso para $z<0$. Por ejemplo, $F(-0{,}1)=0{,}1$ y $F(1{,}2)=0{,}8$. Conocidos $n$ e $Y$, la pregunta se reduce a una dimensión: ¿puede el centro de la pala terminar a distancia $h=0{,}14$ de $Y$?
+
+\subsection{Un criterio exacto con solo dos extremos}
+Escribamos $d_p=0{,}075$ para la amplitud del movimiento y $p_a$ para el centro tras una primera acción $a$, calculado con \eqref{eq:pala}. Diremos que $a$ es \emph{viable} si existe al menos una secuencia de las $n-1$ decisiones restantes que devuelve la pelota. Esta definición permite distinguir «todavía puedo salvarla» de «la devolveré aunque después me mueva mal».
+
+\paragraph{Proposición 1 (acción viable).}
+En aritmética real, los centros finales más alto y más bajo de la pantalla, después de fijar $a$, son, en orden numérico,
+\begin{equation}
+ l_a=\max\{h,p_a-(n-1)d_p\},\qquad
+ u_a=\min\{1-h,p_a+(n-1)d_p\}.
+\end{equation}
+En esta pista, $a$ es viable si y solo si
+\begin{equation}
+ l_a-h\le Y\le u_a+h
+ \quad\Longleftrightarrow\quad
+ |Y-p_a|\le h+(n-1)d_p .
+ \label{eq:viable}
+\end{equation}
+La segunda forma usa que $0\le Y\le1$. Con una sola decisión restante se reduce al contacto inmediato, $|Y-p_a|\le h$.
+
+\paragraph{Demostración.}
+El recorte a $[h,1-h]$ es monótono. Por inducción, subir en todos los pasos restantes alcanza $l_a$; bajar en todos alcanza $u_a$. Nadie puede superar esos extremos. Falta demostrar la suficiencia: los centros posibles forman un conjunto discreto, así que conocer dos extremos, por sí solo, no excluye huecos.
+
+Partimos de la secuencia de subidas que da $l_a$. Cambiamos una de sus acciones de subir a quedarse y luego a bajar. Repetimos con las demás hasta llegar a la secuencia que da $u_a$. Cada cambio produce un centro final mayor o igual al anterior. En el paso modificado, los centros se separan a lo sumo $d_p$; aplicar los mismos movimientos posteriores tampoco aumenta esa distancia, pues el recorte es una función de Lipschitz de constante uno. Tenemos así una cadena de centros alcanzables, desde $l_a$ hasta $u_a$, cuyas separaciones son a lo sumo $d_p$. Cada centro cubre un intervalo de longitud $2h$. Como $d_p=0{,}075<2h=0{,}28$, los intervalos consecutivos se solapan y cubren todo $[l_a-h,u_a+h]$. Esto prueba \eqref{eq:viable}, incluidos sus extremos. Para $n=1$ la cadena consta de un solo centro. \hfill$\square$
+
+\paragraph{El caso del paso 201.}
+En el saque 120002, la pala está en $p\simeq0{,}8600$ y la predicción da $Y\simeq0{,}02013$. Para detener la pelota el centro debe acabar como máximo en $Y+h\simeq0{,}16013$. Si ahora se queda quieta, con las nueve subidas posteriores solo alcanza $0{,}86-9(0{,}075)=0{,}185$: el borde superior queda en $0{,}045$, demasiado abajo. Si sube ya, diez subidas alcanzan el tope $0{,}14$ y cubren la altura prevista. En este estado bajar también deja el centro en el tope inferior de la pantalla. La única primera acción viable es subir. La corrección salvó esa devolución; el punto acabó agotando el tiempo.
+
+\paragraph{Del cálculo ideal al simulador.}
+La ecuación~\eqref{eq:vuelo} permite razonar a mano. El programa predice la llegada avanzando solo el vuelo libre con el mismo redondeo a 32 bits al final de cada paso que el simulador. Cerca de una frontera, redondear una coordenada puede cambiar el paso en que se registra el contacto. Para cada primera acción, el programa propaga las dos trayectorias extremas con recorte y redondeo. La posición de la pala en el último impacto se usa antes del redondeo, tal como hace \texttt{Pong.step}.
+
+La monotonía se conserva al redondear. En las coordenadas normalizadas, una cota conservadora para el error absoluto por operación de movimiento y almacenamiento es $\eta=2^{-23}$. En la comparación de dos trayectorias, una separación que antes era $d_p$ puede crecer a lo sumo $2n\eta$ por el redondeo acumulado. Desde cualquier estado entrante de la pista hay a lo sumo 19 pasos hasta el contacto; el avance horizontal en los pasos completos supera $0{,}055-\eta$. Así, $d_p+38\eta<2h$: tampoco aparece un hueco interior en la versión numérica. En los bordes exteriores se comparan los desplazamientos normalizados con $\pm1$ usando la misma operación que decide el tanto. Evaluar las tres acciones cuesta $O(n)$ operaciones con este método. Enumerar las secuencias completas requeriría considerar $3^n$ posibilidades.
+
+\subsection{Cuánto espacio de maniobra se pierde al esperar}
+Antes de fijar la primera acción, el criterio análogo en aritmética real es $|Y-p|\le h+nd_p$. En particular, para cubrir hasta el impacto más desfavorable desde cualquier centro legal basta, y en el peor caso hace falta,
+\begin{equation}
+ n_{\rm universal}=\left\lceil\frac{1-2h}{d_p}\right\rceil
+                   =\left\lceil\frac{0{,}72}{0{,}075}\right\rceil=10.
+ \label{eq:universal}
+\end{equation}
+Para ver la necesidad, sitúese la pala en $1-h$ y el impacto en $Y=0$. En nueve pasos el centro aún queda a $0{,}185$ del techo; en diez puede alcanzar $h$. Para ver la suficiencia, diez pasos cubren de extremo a extremo el recorrido del centro y la proposición anterior descarta los huecos. En el simulador, el margen de desplazamiento $10d_p-(1-2h)=0{,}03$ supera el error acumulado de redondeo, por lo que las trayectorias extremas alcanzan ambos topes también en el paso de impacto.
+
+Hay una segunda manera de medir la dificultad que evita confundir el peor caso con el caso típico. Supóngase, solo como referencia geométrica, que $p$ es uniforme en $[h,1-h]$ e $Y$ uniforme en $[0,1]$, independientemente. Escribamos $L_p=1-2h$ y $(w)_+=\max(w,0)$. Para una pala fija, la longitud de las alturas imposibles por arriba es $(p-h-nd_p)_+$; por abajo es $(1-p-h-nd_p)_+$. Promediando ambas longitudes sobre los centros obtenemos
+\begin{equation}
+ \Pr_{\rm uniforme}(\text{sin devolución})=
+ \frac{2}{L_p}\int_0^{L_p}(z-nd_p)_+\,dz
+ =\frac{(L_p-nd_p)_+^2}{L_p}.
+ \label{eq:area}
+\end{equation}
+Con cinco pasos, la fracción geométrica imposible es aproximadamente un 16,5\,\%; con nueve, un 0,28\,\%; con diez, cero. En los partidos reales $p$ depende del historial de acciones y está relacionado con $Y$. Estas áreas describen la geometría de posiciones posibles; las frecuencias observadas se miden por separado.
+
+\subsection{Una política con garantía de devolución}
+Conservamos los pesos finales de la DQN base. En cada instante, la red propone su acción de mayor valor. Si la pelota se aleja o el tiempo de juego se agotará antes de que llegue a la izquierda, se respeta la propuesta. En los demás casos se calcula el conjunto viable. Se respeta la acción propuesta si pertenece al conjunto; en otro caso, se ejecuta la de mayor valor Q entre las viables, con el desempate habitual. La idea de supervisar una acción aprendida mediante una regla comprobable tiene un antecedente en los filtros de seguridad de Alshiekh y colaboradores \cite{shield}. Aquí la especificación es concreta: conservar la posibilidad física de la siguiente devolución. El filtro dispone del modelo del juego y del contador del límite externo.
+
+\paragraph{Proposición 2 (defensa a lo largo de un punto).}
+Con las reglas y el saque del estudio, la política filtrada no encaja tantos. Además, frente al mismo rival determinista y desde el mismo saque, conserva toda trayectoria de la DQN original que acababa en victoria o por tiempo.
+
+\emph{Demostración.}
+En un saque entrante la pelota parte de $x=0{,}5$, con diez movimientos disponibles. Si el primer vuelo se dirige al rival, o si el rival devuelve después, el nuevo vuelo entrante empieza como mínimo a $1-0{,}055=0{,}945$ del lado izquierdo, salvo el redondeo de almacenamiento. Hay entonces al menos 18 decisiones. En ambos casos \eqref{eq:universal} garantiza viabilidad al inicio del vuelo. Ejecutar una acción viable deja al menos una continuación que logra el contacto: la cola de la secuencia que certificaba la acción. Repetir este argumento en cada decisión obliga a devolver en el último paso. Si el contacto queda después del límite, el episodio termina antes de poder encajar. La inducción se reinicia en cada devolución del rival.
+
+Para la segunda afirmación, supongamos que en una trayectoria originalmente ganada o interrumpida las dos políticas difieren por primera vez. En el estado común, el filtro solo podría cambiar una acción que hiciera imposible toda devolución en un contacto anterior o simultáneo al límite. Si se ejecutara la acción original, el punto acabaría necesariamente en derrota, contradiciendo el desenlace supuesto. Por tanto, ni siquiera hay una primera diferencia. \hfill$\square$
+
+Esta última propiedad es más fuerte que una mejora media: para cada saque, una victoria anterior se conserva y un punto antes perdido puede convertirse en victoria o quedar sin resolver. El argumento no promete una victoria sobre un rival capaz de prolongar el intercambio.
+
+\subsection{Prueba emparejada en 200 saques nuevos}
+Antes de evaluar, se fijaron los 200 saques 120000--120199, los cinco modelos originales y el criterio de corrección. Un piloto separado de cinco saques por modelo comprobó el procedimiento. La variable principal fue el número de derrotas por red. Para cada pareja modelo--saque se guardaron las huellas de ambas trayectorias y los datos de las decisiones que hacían inevitable el fallo. Las condiciones se jugaron con los mismos pesos, rival y límite de 300 pasos.
+
+\begin{table}[!htb]\centering\small
+\caption{Resultados emparejados. $V$, $D$ y $C$ son victorias, derrotas y límites. El subíndice $0$ indica la red original y $f$ la filtrada. Todas las $D_f$ fueron cero. Las dos columnas con flecha siguen las derrotas originales hasta su nuevo desenlace. La última cuenta acciones corregidas; un punto puede requerir más de una.}
+\label{tab:defensa}\input{figures/defensa-tabla}
+\end{table}
+
+Las cinco redes originales encajaron 88 tantos en 1000 puntos. El filtro eliminó las 88 derrotas: 55 pasaron a victorias y 33 al límite. Se mantuvo idéntica toda la secuencia de estados y acciones de las otras 912 parejas, comprobada mediante huellas de trayectoria. El porcentaje de victorias pasó del 66,2\,\% al 71,7\,\%; el de puntos sin resolver subió del 25,0\,\% al 28,3\,\%. La mejora media emparejada fue de 5,5 puntos porcentuales, con DE muestral de 5,7 entre las cinco redes. La semilla 102 ganó 30 puntos adicionales de sus 200; la 105 evitó su única derrota sin añadir victorias. Los mil pares corresponden a cinco modelos y doscientas condiciones iniciales comunes.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{figures/defensa.pdf}
+\caption{Izquierda: para cada centro $p$, la banda más oscura contiene las alturas alcanzables con una sola decisión; las zonas más claras amplían el plazo a cinco y diez. Derecha: pasos que faltaban para el contacto cuando la acción original hizo inevitable la derrota. Cada una de las 88 derrotas aporta una sola observación al histograma.}\label{fig:defensa}
+\end{figure}
+
+En 78 de las 88 derrotas la acción irreversible se tomó en el propio paso de contacto. En diez casos el fallo ya era inevitable uno o más pasos antes; en dos, quedaban diez decisiones contando la actual. La jugada del paso 201 es uno de esos dos casos. Esta distinción importa al interpretar una repetición visual: cuando la pelota pasa junto a la pala, la oportunidad de corregir puede haber desaparecido antes. En las trayectorias filtradas hicieron falta 108 cambios en total. Cada cambio conserva una oportunidad de devolución. Mantener el filtro en los pasos posteriores garantiza el contacto y puede abrir un intercambio que exija otra corrección.
+
+\paragraph{Validación y límites de la conclusión.}
+Se contrastó la máscara con la enumeración de todas las secuencias del simulador para horizontes de uno a cinco pasos y con conjuntos explícitos de centros alcanzables hasta 19 pasos; se incluyeron contactos en el borde y distancias inmediatamente a ambos lados de un paso de vuelo. Una repetición de la evaluación principal reprodujo los registros numéricos y las huellas de trayectoria. La prueba matemática depende de conocer la velocidad entrante, de que ninguna acción modifique el vuelo antes del impacto y de que los intervalos cubiertos por centros consecutivos se solapen. El resultado demuestra qué aporta al controlador el conocimiento de esa física. Aprender la misma regla a partir de observaciones imperfectas o elegir entre devoluciones viables para maximizar los tantos sigue siendo una pregunta distinta.
+\FloatBarrier

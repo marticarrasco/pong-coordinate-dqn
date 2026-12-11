@@ -1,0 +1,38 @@
+{
+  "run_id": "pilot-vanilla-31",
+  "seed": 31,
+  "step_budget": 30000,
+  "source_sha256": "4608e890903a9ca3d0266a0a2243212012af7cac022d04241f6d20db7cf4e0c0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "device": "cpu",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "started": "2026-12-08T09:01:33.291541+00:00",
+  "command": [
+    "C:\\Users\\marti\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "scripts/study.py",
+    "configs/pilot.json"
+  ],
+  "checkpoints": [
+    {
+      "path": "recovery-1.pt",
+      "step": 30000,
+      "sha256": "bad5b121175362acba2cd43851edaa4325d6f7a57acbf4b75b04af4850cea175",
+      "size": 1644149,
+      "generation": 7
+    },
+    {
+      "path": "recovery-0.pt",
+      "step": 25000,
+      "sha256": "bd4945e6ad453bee6846b19a7abe0d8b3dd047e23d66ed809d08c81dc4fbe5ad",
+      "size": 1645685,
+      "generation": 6
+    }
+  ],
+  "status": "completed",
+  "ended": "2026-12-08T09:01:43.473113+00:00"
+}

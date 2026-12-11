@@ -1,0 +1,2 @@
+7 exhibits reproducible; 64 steps, three returns and final reward verified.
+PDF SHA256 7a9e603294e01dd576deca8a0e190cec449e539da081f2513156a55fe5293a08

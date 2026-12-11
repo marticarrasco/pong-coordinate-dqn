@@ -1,0 +1,24 @@
+test_human_input_and_pause (test_demo.DemoTests.test_human_input_and_pause) ... ok
+test_watch_uses_identical_dynamics (test_demo.DemoTests.test_watch_uses_identical_dynamics) ... ok
+test_bounds_actions (test_env.PhysicsTests.test_bounds_actions) ... ok
+test_scoring_and_finished_guard (test_env.PhysicsTests.test_scoring_and_finished_guard) ... ok
+test_seeded_policies_and_projection_parity (test_env.PhysicsTests.test_seeded_policies_and_projection_parity) ... ok
+test_swept_paddle_contact (test_env.PhysicsTests.test_swept_paddle_contact) ... ok
+test_truncation_and_precedence (test_env.PhysicsTests.test_truncation_and_precedence) ... ok
+test_wall_before_paddle (test_env.PhysicsTests.test_wall_before_paddle) ... ok
+test_draw_and_timeout_accounting (test_evaluation.EvaluationTests.test_draw_and_timeout_accounting) ... ok
+test_repeatable (test_evaluation.EvaluationTests.test_repeatable) ... ok
+test_exact_latest_midpoint_restore (test_numerics.NumericsTests.test_exact_latest_midpoint_restore) ... ok
+test_exact_paddle_edge_and_wall_hit (test_numerics.NumericsTests.test_exact_paddle_edge_and_wall_hit) ... ok
+test_huber_semigradient_matches_piecewise_formula (test_numerics.NumericsTests.test_huber_semigradient_matches_piecewise_formula) ... ok
+test_model_and_target_cadence (test_training.LearningTests.test_model_and_target_cadence) ... ok
+test_replay_wrap_and_recent (test_training.LearningTests.test_replay_wrap_and_recent) ... ok
+C:\Users\marti\AppData\Local\Temp\tmpropgul6_\full {'step': 48, 'updates': 11, 'epsilon': 0.99715, 'wins': 0, 'losses': 1, 'timeouts': 0, 'last_loss': 0.001464984961785376, 'mean_loss': 0.015443504687441005}
+C:\Users\marti\AppData\Local\Temp\tmpropgul6_\split {'step': 48, 'updates': 11, 'epsilon': 0.99715, 'wins': 0, 'losses': 1, 'timeouts': 0, 'last_loss': 0.001464984961785376, 'mean_loss': 0.015443504687441005}
+test_split_recovery_and_fallback (test_training.LearningTests.test_split_recovery_and_fallback) ... ok
+test_terminal_and_external_cutoff (test_training.LearningTests.test_terminal_and_external_cutoff) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.964s
+
+OK

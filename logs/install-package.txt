@@ -1,0 +1,63 @@
+Obtaining file:///C:/Users/marti/pong
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting numpy>=1.26 (from coordinate-pong==1.0.0)
+  Using cached numpy-2.5.5-cp312-cp312-win_amd64.whl.metadata (6.6 kB)
+Requirement already satisfied: torch>=2.2 in c:\users\marti\pong\.venv\lib\site-packages (from coordinate-pong==1.0.0) (2.15.0+cpu)
+Collecting matplotlib>=3.8 (from coordinate-pong==1.0.0)
+  Using cached matplotlib-3.11.2-cp312-cp312-win_amd64.whl.metadata (80 kB)
+Collecting contourpy>=1.0.1 (from matplotlib>=3.8->coordinate-pong==1.0.0)
+  Using cached contourpy-1.4.0-cp312-cp312-win_amd64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib>=3.8->coordinate-pong==1.0.0)
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib>=3.8->coordinate-pong==1.0.0)
+  Using cached fonttools-4.69.1-cp312-cp312-win_amd64.whl.metadata (150 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->coordinate-pong==1.0.0)
+  Using cached kiwisolver-1.5.1-cp312-cp312-win_amd64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib>=3.8->coordinate-pong==1.0.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=9 (from matplotlib>=3.8->coordinate-pong==1.0.0)
+  Using cached pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+Collecting pyparsing>=3 (from matplotlib>=3.8->coordinate-pong==1.0.0)
+  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib>=3.8->coordinate-pong==1.0.0)
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Requirement already satisfied: filelock in c:\users\marti\pong\.venv\lib\site-packages (from torch>=2.2->coordinate-pong==1.0.0) (4.2.4)
+Requirement already satisfied: typing-extensions>=4.13.0 in c:\users\marti\pong\.venv\lib\site-packages (from torch>=2.2->coordinate-pong==1.0.0) (4.16.0)
+Requirement already satisfied: setuptools>=77.0.3 in c:\users\marti\pong\.venv\lib\site-packages (from torch>=2.2->coordinate-pong==1.0.0) (78.1.0)
+Requirement already satisfied: sympy>=1.13.3 in c:\users\marti\pong\.venv\lib\site-packages (from torch>=2.2->coordinate-pong==1.0.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in c:\users\marti\pong\.venv\lib\site-packages (from torch>=2.2->coordinate-pong==1.0.0) (3.7)
+Requirement already satisfied: jinja2 in c:\users\marti\pong\.venv\lib\site-packages (from torch>=2.2->coordinate-pong==1.0.0) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in c:\users\marti\pong\.venv\lib\site-packages (from torch>=2.2->coordinate-pong==1.0.0) (2026.9.0)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib>=3.8->coordinate-pong==1.0.0)
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in c:\users\marti\pong\.venv\lib\site-packages (from sympy>=1.13.3->torch>=2.2->coordinate-pong==1.0.0) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\marti\pong\.venv\lib\site-packages (from jinja2->torch>=2.2->coordinate-pong==1.0.0) (3.0.3)
+Using cached matplotlib-3.11.2-cp312-cp312-win_amd64.whl (9.3 MB)
+Using cached numpy-2.5.5-cp312-cp312-win_amd64.whl (12.6 MB)
+Using cached contourpy-1.4.0-cp312-cp312-win_amd64.whl (234 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Using cached fonttools-4.69.1-cp312-cp312-win_amd64.whl (3.0 MB)
+Using cached kiwisolver-1.5.1-cp312-cp312-win_amd64.whl (70 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: coordinate-pong
+  Building editable for coordinate-pong (pyproject.toml): started
+  Building editable for coordinate-pong (pyproject.toml): finished with status 'done'
+  Created wheel for coordinate-pong: filename=coordinate_pong-1.0.0-0.editable-py3-none-any.whl size=1613 sha256=70c385542aab5db2d341ddc9659198f24a84811216d34671ee145598f57627d6
+  Stored in directory: C:\Users\marti\AppData\Local\Temp\pip-ephem-wheel-cache-g49cvn3e\wheels\24\ba\a7\1d1095d4cba7d1e14533a30eafbc5592855ff51818afb94b2a
+Successfully built coordinate-pong
+Installing collected packages: tzdata, pyparsing, pillow, packaging, numpy, kiwisolver, fonttools, cycler, python-dateutil, contourpy, matplotlib, coordinate-pong
+Successfully installed contourpy-1.4.0 coordinate-pong-1.0.0 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 matplotlib-3.11.2 numpy-2.5.5 packaging-26.4 pillow-13.0.0 pyparsing-3.3.3 python-dateutil-4.0.0 tzdata-2026.6
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\Users\marti\pong\.venv\Scripts\python.exe -m pip install --upgrade pip

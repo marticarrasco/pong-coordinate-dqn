@@ -1,0 +1,11 @@
+test_bounds_actions (test_env.PhysicsTests.test_bounds_actions) ... ok
+test_scoring_and_finished_guard (test_env.PhysicsTests.test_scoring_and_finished_guard) ... ok
+test_seeded_policies_and_projection_parity (test_env.PhysicsTests.test_seeded_policies_and_projection_parity) ... ok
+test_swept_paddle_contact (test_env.PhysicsTests.test_swept_paddle_contact) ... ok
+test_truncation_and_precedence (test_env.PhysicsTests.test_truncation_and_precedence) ... ok
+test_wall_before_paddle (test_env.PhysicsTests.test_wall_before_paddle) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.322s
+
+OK

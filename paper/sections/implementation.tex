@@ -1,0 +1,13 @@
+\section{Del primer saque al modelo final}
+La simulación avanza con un reloj y el optimizador con otro. Un paso de juego añade una experiencia a la memoria; una actualización utiliza 64 experiencias para modificar los pesos una vez. El siguiente procedimiento fija el orden de las operaciones en la condición de referencia.
+\begin{enumerate}
+\item Se inicializan los pesos en línea $\theta$, se copian a $\bar\theta$ y se saca la pelota. La memoria empieza vacía.
+\item En cada paso se observa $s$, se elige una acción con exploración y se simula el vuelo. Se almacena $(s,a,r,s',d)$ antes de iniciar otro punto. Si el punto sigue en juego, la siguiente observación es $s'$.
+\item Desde el paso 512, cada cuatro pasos se eligen 64 filas distintas. Se calculan los objetivos de \eqref{eq:objetivo}, la pérdida media y el gradiente de \eqref{eq:gradiente}. Adam actualiza los pesos en línea.
+\item Cada 250 pasos del juego se copian los pesos en línea a la red objetivo. Si ese paso también requiere un ajuste, la copia se realiza después del ajuste. Cada 5000 pasos se guarda una copia recuperable y se evalúa la política en otro entorno.
+\end{enumerate}
+Durante los primeros 16\,000 pasos, la probabilidad de sortear una acción desciende linealmente de 1 a $0{,}05$. Si $n$ es el número de pasos ya realizados, $\epsilon(n)=1-0{,}95\min(n/16000,1)$. Por ejemplo, a los 8000 pasos vale $0{,}525$. Después de 60\,000 pasos se conserva el modelo final. Como 512 y 60\,000 son múltiplos de cuatro, el número de ajustes es
+\[
+ 1+\frac{60000-512}{4}=14873.
+\]
+El uno inicial cuenta el primer ajuste. Este presupuesto se mantiene en todas las variantes.

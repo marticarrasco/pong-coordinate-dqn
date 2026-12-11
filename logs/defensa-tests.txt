@@ -1,0 +1,38 @@
+test_human_input_and_pause (test_demo.DemoTests.test_human_input_and_pause) ... ok
+test_watch_uses_identical_dynamics (test_demo.DemoTests.test_watch_uses_identical_dynamics) ... ok
+test_bounds_actions (test_env.PhysicsTests.test_bounds_actions) ... ok
+test_scoring_and_finished_guard (test_env.PhysicsTests.test_scoring_and_finished_guard) ... ok
+test_seeded_policies_and_projection_parity (test_env.PhysicsTests.test_seeded_policies_and_projection_parity) ... ok
+test_swept_paddle_contact (test_env.PhysicsTests.test_swept_paddle_contact) ... ok
+test_truncation_and_precedence (test_env.PhysicsTests.test_truncation_and_precedence) ... ok
+test_wall_before_paddle (test_env.PhysicsTests.test_wall_before_paddle) ... ok
+test_draw_and_timeout_accounting (test_evaluation.EvaluationTests.test_draw_and_timeout_accounting) ... ok
+test_repeatable (test_evaluation.EvaluationTests.test_repeatable) ... ok
+2026-12-10T21:25:49.656949+00:00 check-random-test running
+2026-12-10T21:25:49.700246+00:00 check-random-test failed/interrupted
+2026-12-10T21:25:49.717244+00:00 check-random-test running
+C:\Users\marti\AppData\Local\Temp\tmpbut6lmf7\runs\check-random-test {'points': 10, 'wins': 1, 'losses': 9, 'timeouts': 0, 'point_win': 0.1, 'mean_reward': -0.8, 'ticks': 280, 'matches': 1, 'match_wins': 0, 'match_draws': 0, 'match_losses': 1, 'match_win': 0.0, 'runtime_s': 0.0025458000018261373}
+2026-12-10T21:25:49.733572+00:00 check-random-test completed
+2026-12-10T21:25:49.734575+00:00 check-reactive-test running
+C:\Users\marti\AppData\Local\Temp\tmpbut6lmf7\runs\check-reactive-test {'points': 10, 'wins': 7, 'losses': 0, 'timeouts': 3, 'point_win': 0.7, 'mean_reward': 0.7, 'ticks': 1858, 'matches': 1, 'match_wins': 1, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 0.008892800004105084}
+2026-12-10T21:25:49.754738+00:00 check-reactive-test completed
+test_interrupted_evaluation_retained_then_repeated (test_matrix.MatrixRecoveryTests.test_interrupted_evaluation_retained_then_repeated) ... ok
+test_exact_latest_midpoint_restore (test_numerics.NumericsTests.test_exact_latest_midpoint_restore) ... ok
+test_exact_paddle_edge_and_wall_hit (test_numerics.NumericsTests.test_exact_paddle_edge_and_wall_hit) ... ok
+test_huber_semigradient_matches_piecewise_formula (test_numerics.NumericsTests.test_huber_semigradient_matches_piecewise_formula) ... ok
+test_model_and_target_cadence (test_training.LearningTests.test_model_and_target_cadence) ... ok
+test_replay_wrap_and_recent (test_training.LearningTests.test_replay_wrap_and_recent) ... ok
+C:\Users\marti\AppData\Local\Temp\tmpor8cmp4l\full {'step': 48, 'updates': 11, 'epsilon': 0.99715, 'wins': 0, 'losses': 1, 'timeouts': 0, 'last_loss': 0.001464984961785376, 'mean_loss': 0.015443504687441005}
+C:\Users\marti\AppData\Local\Temp\tmpor8cmp4l\split {'step': 48, 'updates': 11, 'epsilon': 0.99715, 'wins': 0, 'losses': 1, 'timeouts': 0, 'last_loss': 0.001464984961785376, 'mean_loss': 0.015443504687441005}
+test_split_recovery_and_fallback (test_training.LearningTests.test_split_recovery_and_fallback) ... ok
+test_terminal_and_external_cutoff (test_training.LearningTests.test_terminal_and_external_cutoff) ... ok
+test_action_preservation_and_order (test_viability.ViabilityTests.test_action_preservation_and_order) ... ok
+test_all_horizons_against_reachable_position_sets (test_viability.ViabilityTests.test_all_horizons_against_reachable_position_sets) ... ok
+test_grazing_and_float32_plane (test_viability.ViabilityTests.test_grazing_and_float32_plane) ... ok
+test_guaranteed_envelope_and_shortfall (test_viability.ViabilityTests.test_guaranteed_envelope_and_shortfall) ... ok
+test_mask_matches_full_enumeration (test_viability.ViabilityTests.test_mask_matches_full_enumeration) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 3.293s
+
+OK

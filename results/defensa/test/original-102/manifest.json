@@ -1,0 +1,22 @@
+{
+  "run_id": "original-102",
+  "seed": 120000,
+  "step_budget": 0,
+  "source_sha256": "47491131b2bd5e49af18ad14f43f284fc52583b0ae1d573d3ab966f63fd63949",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "device": "cpu",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "started": "2026-12-10T21:24:12.465569+00:00",
+  "command": [
+    "C:\\Users\\marti\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "scripts/defensa.py"
+  ],
+  "checkpoints": [],
+  "status": "completed",
+  "ended": "2026-12-10T21:24:14.086420+00:00"
+}

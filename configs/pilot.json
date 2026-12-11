@@ -1,0 +1,17 @@
+{
+  "name": "pilot",
+  "seeds": [
+    31,
+    32,
+    33
+  ],
+  "variants": [
+    "vanilla"
+  ],
+  "training": {
+    "steps": 30000,
+    "eval_every": 5000,
+    "eval_seed": 2000,
+    "eval_points": 30
+  }
+}

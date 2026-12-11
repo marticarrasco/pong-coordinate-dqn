@@ -1,0 +1,26 @@
+{
+  "step": 60000,
+  "updates": 14873,
+  "epsilon": 0.050000000000000044,
+  "wins": 346,
+  "losses": 334,
+  "timeouts": 65,
+  "last_loss": 0.0002563792804721743,
+  "mean_loss": 0.004418098671975002,
+  "evaluation": {
+    "points": 30,
+    "wins": 17,
+    "losses": 2,
+    "timeouts": 11,
+    "point_win": 0.5666666666666667,
+    "mean_reward": 0.5,
+    "ticks": 5376,
+    "matches": 3,
+    "match_wins": 3,
+    "match_draws": 0,
+    "match_losses": 0,
+    "match_win": 1.0
+  },
+  "runtime_s": 20.668905700091273,
+  "policy_sha256": "df3019d80f1443dda4ce57f8c18b7879bae1d41fc2d6ff375e76378fddca872a"
+}

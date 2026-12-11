@@ -1,0 +1,30 @@
+{
+  "random": {
+    "points": 100,
+    "wins": 14,
+    "losses": 86,
+    "timeouts": 0,
+    "point_win": 0.14,
+    "mean_reward": -0.72,
+    "ticks": 2477,
+    "matches": 10,
+    "match_wins": 0,
+    "match_draws": 0,
+    "match_losses": 10,
+    "match_win": 0.0
+  },
+  "reactive": {
+    "points": 100,
+    "wins": 58,
+    "losses": 0,
+    "timeouts": 42,
+    "point_win": 0.58,
+    "mean_reward": 0.58,
+    "ticks": 19011,
+    "matches": 10,
+    "match_wins": 10,
+    "match_draws": 0,
+    "match_losses": 0,
+    "match_win": 1.0
+  }
+}

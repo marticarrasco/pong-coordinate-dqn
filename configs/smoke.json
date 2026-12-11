@@ -1,0 +1,11 @@
+{
+  "seed": 17,
+  "steps": 1024,
+  "capacity": 1024,
+  "batch": 32,
+  "warmup": 64,
+  "eval_points": 10,
+  "eval_every": 512,
+  "checkpoint_every": 256,
+  "decay": 900
+}

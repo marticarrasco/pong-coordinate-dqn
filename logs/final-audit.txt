@@ -1,0 +1,7 @@
+Ledger {'completed': 42}
+Independent held-out wins per seed {'vanilla': [65.0, 69.0, 61.0, 72.0, 65.0], 'online': [80.0, 73.0, 70.0, 58.0, 82.0], 'recent': [64.0, 37.0, 67.0, 31.0, 35.0], 'fixed': [65.0, 65.0, 68.0, 71.0, 81.0]}
+Primary means and sample SDs verified
+Demo frames, duration ms 163 7200
+Report SHA-256 7484e320a01438c44276c35e8413ecf72108e90d5d21b5c37bc51ef4419d6603
+Run source digests ['4608e890903a9ca3d0266a0a2243212012af7cac022d04241f6d20db7cf4e0c0', '0b63e73b2b5b9c8b1171b84c1f19b778ce6e4f9729fdfd2b9795fd3084564d3e']
+11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz

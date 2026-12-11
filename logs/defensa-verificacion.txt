@@ -1,0 +1,7 @@
+41 matching numerical/raw files incl. every proposed/executed action event and all trajectory digests
+101 200 original outcomes, durations and serves match independent evaluation entry point
+102 200 original outcomes, durations and serves match independent evaluation entry point
+103 200 original outcomes, durations and serves match independent evaluation entry point
+104 200 original outcomes, durations and serves match independent evaluation entry point
+105 200 original outcomes, durations and serves match independent evaluation entry point
+Replicated panel and coverage diagram and results table match byte-for-byte.

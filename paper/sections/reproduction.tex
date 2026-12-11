@@ -1,0 +1,33 @@
+\section{Cómo comprobar los resultados}
+El diseño fijado antes de la prueba está en \path{PROTOCOL.md} y \path{configs/main.json}. La carpeta \path{results/runs/} contiene los registros individuales. Por ejemplo, la primera entrada de \path{main-vanilla-101-test/evaluation.csv} corresponde al saque 90000, dura 64 pasos y registra una recompensa final de $+1$. La carpeta homónima sin el sufijo \texttt{-test} contiene los pesos usados y los resultados intermedios de desarrollo. El archivo \path{results/analysis/example-trace.csv} permite seguir los 64 pasos, las tres predicciones, la acción elegida y la recompensa de la figura~\ref{fig:saque}. La fila numerada $k$ contiene el estado anterior a la acción $k$ y la recompensa recibida al terminarla.
+
+\paragraph{Reconstruir las figuras y las tablas.}
+Desde la raíz del proyecto, con el entorno de Python instalado según el README, se ejecutan:
+\begin{verbatim}
+python scripts/analyze.py
+python scripts/tables.py
+\end{verbatim}
+El primer programa cuenta las filas por punto, comprueba los identificadores, las semillas y los resúmenes de las 42 ejecuciones principales (20 entrenamientos y 22 evaluaciones finales), y produce las curvas y los contrastes. El segundo genera las tablas, empareja los saques y reproduce el ejemplo con los pesos guardados. Las huellas de los archivos de entrada se conservan en \path{results/analysis/lineage.json}. Para compilar la memoria se ejecuta en \path{paper/}:
+\begin{verbatim}
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+\end{verbatim}
+
+\paragraph{Repetir el entrenamiento.}
+El estudio se ejecutó en CPU con Python 3.12.10, PyTorch 2.15.0+cpu y NumPy 2.5.5. La lista completa de versiones aparece en el archivo de dependencias de Windows, \path{requirements-windows-cpu.txt}. Desde la raíz, las siguientes órdenes comprueban las pruebas de software y ejecutan el diseño completo en otro directorio:
+\begin{verbatim}
+python -m unittest discover -s tests -v
+python scripts/study.py configs/main.json --root results/reproduction
+\end{verbatim}
+Una interrupción del entrenamiento permite recuperar los pesos, el optimizador, la memoria, los generadores aleatorios y la jugada en curso desde una copia verificada. La evaluación utiliza generadores separados. La auditoría original repitió los 60\,000 pasos de la semilla 101 desde una instalación limpia en el mismo equipo. Coincidieron los 4803 parámetros, las métricas de entrenamiento y cada resultado de desarrollo y prueba. El registro de esa comparación se encuentra en \path{logs/clean-comparison.txt}.
+
+\paragraph{Alcance del informe.}
+La edición en castellano desarrolla los cálculos y desglosa las evaluaciones ya registradas. La revisión científica y la aprobación humanas siguen pendientes.
+
+\paragraph{Continuación geométrica.}
+El diseño previo figura en \path{DEFENSA.md} y \path{configs/defensa.json}. Desde la raíz se ejecutan:
+\begin{verbatim}
+python scripts/defensa.py --pilot
+python scripts/defensa.py
+python scripts/figuras_defensa.py
+\end{verbatim}
+Para una repetición independiente, añádase \texttt{--out tmp/otra-defensa} al segundo comando. El archivo \path{results/defensa/test/comparison.json} recoge el desglose emparejado. Cada directorio de modelo y condición contiene el resumen, los resultados por saque y los eventos que identifican el paso, la altura prevista, la propuesta y las acciones viables. Las huellas de los pesos proceden de los archivos originales. Las pruebas de comparación independiente se documentan en \path{logs/defensa-verificacion.txt}.

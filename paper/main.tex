@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,graphicx,needspace,placeins}
+\usepackage[left=26mm,right=26mm,top=21mm,bottom=21mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Aprender a jugar a Pong: de un rebote al aprendizaje por refuerzo},pdflang={es},pdfsubject={Estudio matemático y experimental de las redes Q profundas}}
+\setcounter{tocdepth}{1}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\begin{document}
+\spanishplainpercent
+\begin{center}
+{\LARGE\bfseries Aprender a jugar a Pong\par}
+\vspace{5pt}
+{\large De la geometría de un rebote al aprendizaje por refuerzo\par}
+\vspace{5pt}
+{\small Estudio matemático y experimental de las redes Q profundas\\10 de diciembre de 2026\par}
+\end{center}
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/qlearning}
+\input{sections/dqn}
+\input{sections/implementation}
+\input{sections/experiments}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/viabilidad}
+\input{sections/conclusion}
+\appendix
+\input{sections/notation}
+\input{sections/reproduction}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

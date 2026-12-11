@@ -1,0 +1,47 @@
+\section{Qué aprendieron los jugadores}
+\subsection{Cinco redes ante los mismos cien saques}
+\begin{table}[!htb]\centering
+\caption{Puntos ganados de 100 saques de prueba. Cada columna numerada representa una red entrenada desde cero con esa semilla. La media está en porcentaje y la desviación estándar muestral (DE), en puntos porcentuales.}
+\label{tab:semillas}\input{figures/seed-table}
+\end{table}
+Una columna de la tabla~\ref{tab:semillas} permite comparar dos procedimientos con igual semilla; una fila muestra la variación entre entrenamientos del mismo tipo. Para la red base, la media es $(65+69+61+72+65)/5=66{,}4$ victorias por cien saques. Para medir la dispersión de esos cinco porcentajes $w_i$ alrededor de su media $\bar w$ se usa
+\[
+ s_w=\sqrt{\frac{1}{5-1}\sum_{i=1}^{5}(w_i-\bar w)^2}
+     =\sqrt{\frac{71{,}2}{4}}\simeq4{,}2\ \text{puntos porcentuales}.
+\]
+El denominador es cuatro porque se estima la media a partir de las mismas cinco observaciones. Esta DE describe diferencias entre redes en el conjunto de prueba elegido. Las 500 evaluaciones de la fila corresponden a cinco entrenamientos sobre cien saques comunes.
+
+\begin{table}[!htb]\centering
+\caption{Resultados de los dos controles sobre esos mismos 100 saques. La recompensa es por punto y la última columna cuenta grupos de diez saques.}
+\label{tab:controles}\input{figures/controls-table}
+\end{table}
+Las cinco redes base superaron las 58 victorias del seguidor (tabla~\ref{tab:controles}). Sin embargo, el seguidor no perdió ningún punto. Para entender cómo son compatibles ambos hechos cruzamos los desenlaces de los \emph{mismos saques}. La tabla~\ref{tab:cruce} es un desglose descriptivo adicional: para cada una de las cinco redes se emparejan sus cien resultados con los cien del seguidor. Por eso las 58 victorias del seguidor aparecen $58\times5=290$ veces.
+
+\begin{table}[!htb]\centering
+\caption{Desenlaces emparejados. La fila da el resultado del seguidor y la columna el de la DQN base. «Límite» indica que ninguno de los dos lados marcó antes de interrumpir ese punto.}
+\label{tab:cruce}\input{figures/cruce}
+\end{table}
+En 113 comparaciones la red ganó un punto que el seguidor había dejado sin resolver. En sentido contrario, en $20+51=71$ comparaciones el seguidor había marcado y la red no lo hizo. La diferencia neta es $113-71=42$ victorias en 500 comparaciones, u $8{,}4$ puntos porcentuales a favor de la red. Si se penaliza además cada derrota, los balances cambian: $(332-43)/500=0{,}578$ para la red y $290/500=0{,}580$ para el seguidor. Así, una ventaja clara en frecuencia de gol convive con un balance medio de tantos prácticamente idéntico.
+
+\subsection{Qué ocurre al cambiar una pieza}
+\begin{figure}[!htb]\centering
+\includegraphics[width=.94\linewidth]{figures/held-out.pdf}
+\caption{Victorias de prueba por condición. Los círculos son entrenamientos individuales y los rombos son medias. Una línea une modelos con igual semilla; las horizontales identifican los controles.}\label{fig:final}
+\end{figure}
+La comparación emparejada resta el resultado base de la misma semilla. Con el objetivo en línea, por ejemplo, las diferencias son $80-65=15$, $73-69=4$, $70-61=9$, $58-72=-14$ y $82-65=17$ puntos porcentuales. Su media es $+6{,}2$. La caída en la semilla 104 muestra por qué esa media no basta para anticipar qué ocurrirá en un entrenamiento concreto (figura~\ref{fig:final}).
+
+\begin{table}[!htb]\centering\small
+\caption{Contrastes emparejados y resultados secundarios. $\Delta$ y su DE se expresan en puntos porcentuales respecto de la DQN base. «Límite» es el porcentaje de puntos sin resolver; «Partidas», el porcentaje de partidas ganadas. «Cambio» mide la variación entre evaluaciones tardías de desarrollo, en puntos porcentuales.}
+\label{tab:secundaria}\input{figures/secondary-table}
+\end{table}
+La caída media más grande se observa con el lote reciente: $-19{,}6$ puntos porcentuales, con cuatro diferencias negativas y una positiva (semilla 103). En sus 500 puntos hubo 234 victorias, 264 derrotas y solo dos interrupciones. La escasez de interrupciones se explica aquí por los numerosos tantos encajados. Con exploración fija hubo 350 victorias, ocho derrotas y 142 interrupciones; ninguna de las dos variantes domina en todos los criterios. El objetivo en línea fue el que más marcó en promedio (363 victorias de 500), mientras que la exploración fija consiguió el mejor balance medio de tantos ($0{,}684$).
+
+\subsection{Cuándo aparece la mejora y cuánto fluctúa}
+\begin{figure}[!htb]\centering
+\includegraphics[width=.94\linewidth]{figures/learning.pdf}
+\caption{Evolución en los 30 saques de desarrollo. Las líneas finas corresponden a las cinco semillas de entrenamiento y la línea con marcas es su media. Cada marca es una medición; entre dos mediciones transcurren 5000 pasos.}\label{fig:curvas}
+\end{figure}
+En desarrollo, la red base ganó en promedio el 17,3\,\% antes de entrenarse, el 28,0\,\% a los 5000 pasos y el 70,0\,\% a los 15\,000. A los 30\,000 había bajado al 59,3\,\% y acabó en el 69,3\,\%. El 66,4\,\% de la tabla~\ref{tab:semillas} corresponde a otros cien saques. Una curva puede caer pese a que siga habiendo actualizaciones: el algoritmo ajusta predicciones sobre lotes de experiencia y el marcador evalúa las decisiones resultantes.
+
+Para cuantificar las oscilaciones tardías se toman nueve evaluaciones, desde el paso 20\,000 hasta el 60\,000. Si $f_k$ es la fracción ganada en la evaluación $k$, calculamos $\frac18\sum_{k=1}^8|f_k-f_{k-1}|$ y promediamos entre semillas. El valor absoluto evita que una subida y una bajada se cancelen. Un cambio de un solo punto en un panel de 30 mueve el porcentaje en $100/30\simeq3{,}3$ puntos porcentuales. La DQN base se movió 9,4 puntos por intervalo y el lote reciente, 19,8. Esta medida sigue los cambios \emph{dentro} de cada entrenamiento; la DE de la tabla~\ref{tab:semillas} compara redes \emph{distintas} en la evaluación final.
+\FloatBarrier

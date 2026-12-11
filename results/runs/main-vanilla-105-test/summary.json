@@ -1,0 +1,15 @@
+{
+  "points": 100,
+  "wins": 65,
+  "losses": 1,
+  "timeouts": 34,
+  "point_win": 0.65,
+  "mean_reward": 0.64,
+  "ticks": 18360,
+  "matches": 10,
+  "match_wins": 10,
+  "match_draws": 0,
+  "match_losses": 0,
+  "match_win": 1.0,
+  "runtime_s": 1.0876341999974102
+}

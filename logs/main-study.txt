@@ -1,0 +1,126 @@
+2026-12-08T09:02:54.984734+00:00 main-vanilla-101 running
+results\runs\main-vanilla-101 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 346, 'losses': 334, 'timeouts': 65, 'last_loss': 0.0002563792804721743, 'mean_loss': 0.004418098671975002}
+2026-12-08T09:03:15.703415+00:00 main-vanilla-101 completed
+2026-12-08T09:03:15.704415+00:00 main-vanilla-102 running
+results\runs\main-vanilla-102 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 370, 'losses': 286, 'timeouts': 53, 'last_loss': 0.01841561123728752, 'mean_loss': 0.004488981911762255}
+2026-12-08T09:03:34.865536+00:00 main-vanilla-102 completed
+2026-12-08T09:03:34.865536+00:00 main-vanilla-103 running
+results\runs\main-vanilla-103 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 382, 'losses': 305, 'timeouts': 57, 'last_loss': 0.009743183851242065, 'mean_loss': 0.004742706819932656}
+2026-12-08T09:03:53.968241+00:00 main-vanilla-103 completed
+2026-12-08T09:03:53.968241+00:00 main-vanilla-104 running
+results\runs\main-vanilla-104 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 357, 'losses': 284, 'timeouts': 64, 'last_loss': 0.0011567792389541864, 'mean_loss': 0.003909457018436038}
+2026-12-08T09:04:13.352728+00:00 main-vanilla-104 completed
+2026-12-08T09:04:13.353728+00:00 main-vanilla-105 running
+results\runs\main-vanilla-105 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 400, 'losses': 303, 'timeouts': 50, 'last_loss': 0.0004955998156219721, 'mean_loss': 0.004121414652548823}
+2026-12-08T09:04:32.874511+00:00 main-vanilla-105 completed
+2026-12-08T09:04:32.875512+00:00 main-online-101 running
+results\runs\main-online-101 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 348, 'losses': 272, 'timeouts': 64, 'last_loss': 0.0005407101125456393, 'mean_loss': 0.0046130805655055385}
+2026-12-08T09:04:52.314136+00:00 main-online-101 completed
+2026-12-08T09:04:52.315136+00:00 main-online-102 running
+results\runs\main-online-102 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 349, 'losses': 322, 'timeouts': 78, 'last_loss': 0.00015895249089226127, 'mean_loss': 0.004953866613995738}
+2026-12-08T09:05:12.133385+00:00 main-online-102 completed
+2026-12-08T09:05:12.134662+00:00 main-online-103 running
+results\runs\main-online-103 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 346, 'losses': 269, 'timeouts': 58, 'last_loss': 0.0002626206260174513, 'mean_loss': 0.004446483627340177}
+2026-12-08T09:05:32.169237+00:00 main-online-103 completed
+2026-12-08T09:05:32.170236+00:00 main-online-104 running
+results\runs\main-online-104 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 299, 'losses': 247, 'timeouts': 88, 'last_loss': 0.00044041103683412075, 'mean_loss': 0.004478848939927522}
+2026-12-08T09:05:52.374794+00:00 main-online-104 completed
+2026-12-08T09:05:52.375794+00:00 main-online-105 running
+results\runs\main-online-105 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 337, 'losses': 274, 'timeouts': 74, 'last_loss': 8.903790876502171e-05, 'mean_loss': 0.004173056430976152}
+2026-12-08T09:06:12.001775+00:00 main-online-105 completed
+2026-12-08T09:06:12.002768+00:00 main-recent-101 running
+results\runs\main-recent-101 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 461, 'losses': 984, 'timeouts': 9, 'last_loss': 0.001810438116081059, 'mean_loss': 0.010044306521896517}
+2026-12-08T09:06:29.699354+00:00 main-recent-101 completed
+2026-12-08T09:06:29.700354+00:00 main-recent-102 running
+results\runs\main-recent-102 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 474, 'losses': 799, 'timeouts': 19, 'last_loss': 0.01939600147306919, 'mean_loss': 0.007950658360612576}
+2026-12-08T09:06:48.180965+00:00 main-recent-102 completed
+2026-12-08T09:06:48.181964+00:00 main-recent-103 running
+results\runs\main-recent-103 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 475, 'losses': 873, 'timeouts': 14, 'last_loss': 0.0077096158638596535, 'mean_loss': 0.008829623297420907}
+2026-12-08T09:07:06.591719+00:00 main-recent-103 completed
+2026-12-08T09:07:06.592719+00:00 main-recent-104 running
+results\runs\main-recent-104 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 482, 'losses': 824, 'timeouts': 11, 'last_loss': 0.006474688649177551, 'mean_loss': 0.007995011347575276}
+2026-12-08T09:07:24.943938+00:00 main-recent-104 completed
+2026-12-08T09:07:24.944939+00:00 main-recent-105 running
+results\runs\main-recent-105 {'step': 60000, 'updates': 14873, 'epsilon': 0.050000000000000044, 'wins': 525, 'losses': 975, 'timeouts': 9, 'last_loss': 0.0006212221924215555, 'mean_loss': 0.008576290483840985}
+2026-12-08T09:07:42.866291+00:00 main-recent-105 completed
+2026-12-08T09:07:42.867289+00:00 main-fixed-101 running
+results\runs\main-fixed-101 {'step': 60000, 'updates': 14873, 'epsilon': 0.2, 'wins': 345, 'losses': 276, 'timeouts': 51, 'last_loss': 0.00026322188205085695, 'mean_loss': 0.0041168033072461275}
+2026-12-08T09:08:02.594260+00:00 main-fixed-101 completed
+2026-12-08T09:08:02.595270+00:00 main-fixed-102 running
+results\runs\main-fixed-102 {'step': 60000, 'updates': 14873, 'epsilon': 0.2, 'wins': 372, 'losses': 233, 'timeouts': 46, 'last_loss': 0.0015292443567886949, 'mean_loss': 0.004058366875043257}
+2026-12-08T09:08:22.682797+00:00 main-fixed-102 completed
+2026-12-08T09:08:22.683797+00:00 main-fixed-103 running
+results\runs\main-fixed-103 {'step': 60000, 'updates': 14873, 'epsilon': 0.2, 'wins': 358, 'losses': 322, 'timeouts': 43, 'last_loss': 6.942076288396493e-05, 'mean_loss': 0.005033666578800133}
+2026-12-08T09:08:42.147027+00:00 main-fixed-103 completed
+2026-12-08T09:08:42.148027+00:00 main-fixed-104 running
+results\runs\main-fixed-104 {'step': 60000, 'updates': 14873, 'epsilon': 0.2, 'wins': 327, 'losses': 283, 'timeouts': 54, 'last_loss': 0.0005113569786772132, 'mean_loss': 0.0041773487801915355}
+2026-12-08T09:09:02.078291+00:00 main-fixed-104 completed
+2026-12-08T09:09:02.079291+00:00 main-fixed-105 running
+results\runs\main-fixed-105 {'step': 60000, 'updates': 14873, 'epsilon': 0.2, 'wins': 414, 'losses': 209, 'timeouts': 53, 'last_loss': 0.0003264426486566663, 'mean_loss': 0.00362544078415014}
+2026-12-08T09:09:21.914080+00:00 main-fixed-105 completed
+2026-12-08T09:09:21.915092+00:00 main-vanilla-101-test running
+results\runs\main-vanilla-101-test {'points': 100, 'wins': 65, 'losses': 7, 'timeouts': 28, 'point_win': 0.65, 'mean_reward': 0.58, 'ticks': 16672, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 0.9883929998613894}
+2026-12-08T09:09:22.919517+00:00 main-vanilla-101-test completed
+2026-12-08T09:09:22.920490+00:00 main-vanilla-102-test running
+results\runs\main-vanilla-102-test {'points': 100, 'wins': 69, 'losses': 22, 'timeouts': 9, 'point_win': 0.69, 'mean_reward': 0.47, 'ticks': 10173, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 0.5955535999964923}
+2026-12-08T09:09:23.529658+00:00 main-vanilla-102-test completed
+2026-12-08T09:09:23.530657+00:00 main-vanilla-103-test running
+results\runs\main-vanilla-103-test {'points': 100, 'wins': 61, 'losses': 6, 'timeouts': 33, 'point_win': 0.61, 'mean_reward': 0.55, 'ticks': 16872, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 1.0009564999490976}
+2026-12-08T09:09:24.547310+00:00 main-vanilla-103-test completed
+2026-12-08T09:09:24.549299+00:00 main-vanilla-104-test running
+results\runs\main-vanilla-104-test {'points': 100, 'wins': 72, 'losses': 7, 'timeouts': 21, 'point_win': 0.72, 'mean_reward': 0.65, 'ticks': 14566, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 0.8693725999910384}
+2026-12-08T09:09:25.434116+00:00 main-vanilla-104-test completed
+2026-12-08T09:09:25.435116+00:00 main-vanilla-105-test running
+results\runs\main-vanilla-105-test {'points': 100, 'wins': 65, 'losses': 1, 'timeouts': 34, 'point_win': 0.65, 'mean_reward': 0.64, 'ticks': 18360, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 1.0876341999974102}
+2026-12-08T09:09:26.537558+00:00 main-vanilla-105-test completed
+2026-12-08T09:09:26.538558+00:00 main-online-101-test running
+results\runs\main-online-101-test {'points': 100, 'wins': 80, 'losses': 13, 'timeouts': 7, 'point_win': 0.8, 'mean_reward': 0.67, 'ticks': 12553, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 0.7610033000819385}
+2026-12-08T09:09:27.313740+00:00 main-online-101-test completed
+2026-12-08T09:09:27.314739+00:00 main-online-102-test running
+results\runs\main-online-102-test {'points': 100, 'wins': 73, 'losses': 5, 'timeouts': 22, 'point_win': 0.73, 'mean_reward': 0.68, 'ticks': 15056, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 0.9224656000733376}
+2026-12-08T09:09:28.254112+00:00 main-online-102-test completed
+2026-12-08T09:09:28.255112+00:00 main-online-103-test running
+results\runs\main-online-103-test {'points': 100, 'wins': 70, 'losses': 0, 'timeouts': 30, 'point_win': 0.7, 'mean_reward': 0.7, 'ticks': 17452, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 1.0605452000163496}
+2026-12-08T09:09:29.331903+00:00 main-online-103-test completed
+2026-12-08T09:09:29.331903+00:00 main-online-104-test running
+results\runs\main-online-104-test {'points': 100, 'wins': 58, 'losses': 4, 'timeouts': 38, 'point_win': 0.58, 'mean_reward': 0.54, 'ticks': 18884, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 1.147993499878794}
+2026-12-08T09:09:30.495499+00:00 main-online-104-test completed
+2026-12-08T09:09:30.495499+00:00 main-online-105-test running
+results\runs\main-online-105-test {'points': 100, 'wins': 82, 'losses': 6, 'timeouts': 12, 'point_win': 0.82, 'mean_reward': 0.76, 'ticks': 14659, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 0.8975579999387264}
+2026-12-08T09:09:31.409405+00:00 main-online-105-test completed
+2026-12-08T09:09:31.410407+00:00 main-recent-101-test running
+results\runs\main-recent-101-test {'points': 100, 'wins': 64, 'losses': 36, 'timeouts': 0, 'point_win': 0.64, 'mean_reward': 0.28, 'ticks': 8486, 'matches': 10, 'match_wins': 7, 'match_draws': 2, 'match_losses': 1, 'match_win': 0.7, 'runtime_s': 0.5170096999499947}
+2026-12-08T09:09:31.943290+00:00 main-recent-101-test completed
+2026-12-08T09:09:31.944291+00:00 main-recent-102-test running
+results\runs\main-recent-102-test {'points': 100, 'wins': 37, 'losses': 63, 'timeouts': 0, 'point_win': 0.37, 'mean_reward': -0.26, 'ticks': 3614, 'matches': 10, 'match_wins': 0, 'match_draws': 3, 'match_losses': 7, 'match_win': 0.0, 'runtime_s': 0.2256821000482887}
+2026-12-08T09:09:32.184303+00:00 main-recent-102-test completed
+2026-12-08T09:09:32.186293+00:00 main-recent-103-test running
+results\runs\main-recent-103-test {'points': 100, 'wins': 67, 'losses': 31, 'timeouts': 2, 'point_win': 0.67, 'mean_reward': 0.36, 'ticks': 9450, 'matches': 10, 'match_wins': 8, 'match_draws': 1, 'match_losses': 1, 'match_win': 0.8, 'runtime_s': 0.5720965000800788}
+2026-12-08T09:09:32.776579+00:00 main-recent-103-test completed
+2026-12-08T09:09:32.777565+00:00 main-recent-104-test running
+results\runs\main-recent-104-test {'points': 100, 'wins': 31, 'losses': 69, 'timeouts': 0, 'point_win': 0.31, 'mean_reward': -0.38, 'ticks': 4263, 'matches': 10, 'match_wins': 0, 'match_draws': 0, 'match_losses': 10, 'match_win': 0.0, 'runtime_s': 0.27211020002141595}
+2026-12-08T09:09:33.064191+00:00 main-recent-104-test completed
+2026-12-08T09:09:33.065191+00:00 main-recent-105-test running
+results\runs\main-recent-105-test {'points': 100, 'wins': 35, 'losses': 65, 'timeouts': 0, 'point_win': 0.35, 'mean_reward': -0.3, 'ticks': 5968, 'matches': 10, 'match_wins': 2, 'match_draws': 1, 'match_losses': 7, 'match_win': 0.2, 'runtime_s': 0.35673210001550615}
+2026-12-08T09:09:33.436431+00:00 main-recent-105-test completed
+2026-12-08T09:09:33.437430+00:00 main-fixed-101-test running
+results\runs\main-fixed-101-test {'points': 100, 'wins': 65, 'losses': 1, 'timeouts': 34, 'point_win': 0.65, 'mean_reward': 0.64, 'ticks': 17471, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 1.0415531999897212}
+2026-12-08T09:09:34.492370+00:00 main-fixed-101-test completed
+2026-12-08T09:09:34.492370+00:00 main-fixed-102-test running
+results\runs\main-fixed-102-test {'points': 100, 'wins': 65, 'losses': 0, 'timeouts': 35, 'point_win': 0.65, 'mean_reward': 0.65, 'ticks': 17308, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 1.0511219999752939}
+2026-12-08T09:09:35.557367+00:00 main-fixed-102-test completed
+2026-12-08T09:09:35.558367+00:00 main-fixed-103-test running
+results\runs\main-fixed-103-test {'points': 100, 'wins': 68, 'losses': 1, 'timeouts': 31, 'point_win': 0.68, 'mean_reward': 0.67, 'ticks': 17997, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 1.083272600080818}
+2026-12-08T09:09:36.659655+00:00 main-fixed-103-test completed
+2026-12-08T09:09:36.660645+00:00 main-fixed-104-test running
+results\runs\main-fixed-104-test {'points': 100, 'wins': 71, 'losses': 0, 'timeouts': 29, 'point_win': 0.71, 'mean_reward': 0.71, 'ticks': 17289, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 1.0254210999701172}
+2026-12-08T09:09:37.701668+00:00 main-fixed-104-test completed
+2026-12-08T09:09:37.702668+00:00 main-fixed-105-test running
+results\runs\main-fixed-105-test {'points': 100, 'wins': 81, 'losses': 6, 'timeouts': 13, 'point_win': 0.81, 'mean_reward': 0.75, 'ticks': 13948, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 0.8330542999319732}
+2026-12-08T09:09:38.549460+00:00 main-fixed-105-test completed
+2026-12-08T09:09:38.550466+00:00 main-random-test running
+results\runs\main-random-test {'points': 100, 'wins': 14, 'losses': 86, 'timeouts': 0, 'point_win': 0.14, 'mean_reward': -0.72, 'ticks': 2477, 'matches': 10, 'match_wins': 0, 'match_draws': 0, 'match_losses': 10, 'match_win': 0.0, 'runtime_s': 0.020411100005730987}
+2026-12-08T09:09:38.582459+00:00 main-random-test completed
+2026-12-08T09:09:38.583460+00:00 main-reactive-test running
+results\runs\main-reactive-test {'points': 100, 'wins': 58, 'losses': 0, 'timeouts': 42, 'point_win': 0.58, 'mean_reward': 0.58, 'ticks': 19011, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0, 'runtime_s': 0.09163319994695485}
+2026-12-08T09:09:38.687630+00:00 main-reactive-test completed

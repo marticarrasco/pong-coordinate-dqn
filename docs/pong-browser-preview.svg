@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Previsualización de Pong en el navegador</title>
+  <desc id="desc">Interfaz monocroma con selector de modelo, marcador, controles, pista y enlaces del autor.</desc>
+  <rect width="1280" height="720" fill="#000"/>
+  <g fill="#fff" font-family="Consolas, Courier New, monospace">
+    <text x="24" y="32" font-size="20" font-weight="700" letter-spacing="2">PONG</text>
+    <text x="180" y="32" font-size="20" font-weight="700">0 : 0</text>
+    <text x="642" y="30" font-size="12">MODELO</text>
+    <rect x="704" y="8" width="290" height="32" fill="#000" stroke="#fff"/>
+    <text x="716" y="29" font-size="13">DQN estándar · semilla 101</text>
+    <rect x="1004" y="8" width="90" height="32" fill="#000" stroke="#fff"/>
+    <text x="1017" y="29" font-size="12">PAUSA</text>
+    <rect x="1102" y="8" width="154" height="32" fill="#000" stroke="#fff"/>
+    <text x="1114" y="29" font-size="12">REINICIAR</text>
+  </g>
+  <path d="M0 48.5H1280" stroke="#fff"/>
+  <rect x="24.5" y="72.5" width="1231" height="594" fill="#000" stroke="#fff"/>
+  <path d="M640 74V665" stroke="#fff" stroke-width="2" stroke-dasharray="8 10"/>
+  <g fill="#fff">
+    <rect x="39" y="331" width="11" height="58"/>
+    <rect x="1230" y="331" width="11" height="58"/>
+    <rect x="850" y="330" width="12" height="12"/>
+  </g>
+  <path d="M0 682.5H1280" stroke="#fff"/>
+  <g fill="#fff" font-family="Consolas, Courier New, monospace" font-size="13">
+    <text x="24" y="707">W / S o ↑ / ↓ para mover la pala</text>
+    <text x="1020" y="707">Martí Carrasco  ·  GitHub</text>
+  </g>
+</svg>

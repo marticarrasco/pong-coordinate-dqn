@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Pong</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="bar">
+      <h1>PONG</h1>
+      <div class="score" aria-live="polite"><span id="model-score">0</span><span>:</span><span id="player-score">0</span></div>
+      <div class="controls">
+        <label for="model">MODELO</label>
+        <select id="model" disabled><option>CARGANDO</option></select>
+        <button id="pause" type="button">PAUSA</button>
+        <button id="reset" type="button">REINICIAR</button>
+      </div>
+      <span id="status" aria-live="polite"></span>
+    </header>
+    <section class="stage" aria-label="Partida de Pong">
+      <canvas id="court" aria-label="Pista de Pong"></canvas>
+    </section>
+    <footer>
+      <span>W / S o ↑ / ↓ para mover la pala</span>
+      <span><a href="https://github.com/marticarrasco" target="_blank" rel="noopener">Martí Carrasco</a> · <a href="https://github.com/marticarrasco/pong-coordinate-dqn" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>

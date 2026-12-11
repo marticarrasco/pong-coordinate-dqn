@@ -1,0 +1,71 @@
+\section{¿Cuánto vale una acción que todavía no ha dado puntos?}
+\subsection{De las recompensas al retorno}
+Numeramos los instantes empezando en cero. En el instante $t$ se observa $S_t$, se elige $A_t$ y, al terminar el paso, se reciben $R_{t+1}$ y $S_{t+1}$. Las mayúsculas designan variables que pueden tomar valores distintos de un punto a otro. Sus realizaciones se escriben en minúscula. Damos más peso a una recompensa próxima mediante un \emph{factor de descuento} $\gamma\in[0,1)$, fijado aquí en $0{,}99$. El retorno desde $t$ es
+\begin{equation}
+G_t=R_{t+1}+\gamma R_{t+2}+\gamma^2 R_{t+3}+\cdots
+    =R_{t+1}+\gamma G_{t+1}.
+\label{eq:retorno}
+\end{equation}
+La primera recompensa está multiplicada por uno porque se recibe al completar la acción actual. Después de un tanto asignamos recompensa cero para siempre. En el saque de la figura~\ref{fig:saque} hay 63 ceros seguidos de un $+1$. Por tanto,
+\[
+G_{63}=1,\qquad G_{62}=0{,}99,\qquad G_0=0{,}99^{63}=0{,}5309\ldots
+\]
+El registro final dice «una victoria» y el retorno inicial vale aproximadamente $0{,}531$: el primero cuenta el desenlace; el segundo también tiene en cuenta cuánto se tardó en alcanzarlo. Una derrota en ese mismo paso daría $-0{,}531$. En general, si el tanto llega en el paso $T$, $G_0=\gamma^{T-1}R_T$. Si el intercambio físico continúa indefinidamente, todas las recompensas son cero y $G_0=0$. En ambos casos $|G_t|\le1$.
+
+\subsection{Valor de un estado y valor de una decisión}
+Una \emph{política} es una regla que indica cómo actuar. Escribimos $\pi(a\mid s)$ para la probabilidad de elegir $a$ al observar $s$. Una regla determinista asigna probabilidad uno a su elección. Para comparar acciones antes de conocer su consecuencia introducimos dos esperanzas condicionadas:
+\begin{align}
+ V^\pi(s)&=\mathbb E_\pi[G_t\mid S_t=s],\label{eq:V}\\
+ Q^\pi(s,a)&=\mathbb E_\pi[G_t\mid S_t=s,A_t=a].\label{eq:Q}
+\end{align}
+$V^\pi$ contesta «¿qué retorno espero desde esta posición si sigo la regla?». $Q^\pi$ contesta «¿qué retorno espero si ahora ejecuto esta acción y después sigo la regla?». Imaginemos muchas repeticiones desde la misma posición. Al promediar todas las primeras acciones según la regla se obtiene $V^\pi$; al imponer bajar en el primer paso se obtiene $Q^\pi(s,\text{bajar})$. En este simulador, si fijamos tanto el estado como una política determinista, la continuación queda determinada. Las esperanzas también permiten tratar políticas exploratorias, que sí sortean acciones.
+
+Una red entrenada produce aproximaciones a valores de acción. El $0{,}6612$ asignado a bajar en el saque inicial era una predicción. El retorno $0{,}5309$ se calculó después, siguiendo la política concreta hasta el tanto. Uno puede comprobar esta predicción para la trayectoria elegida; esa trayectoria por sí sola no dice cuál habría sido la mejor continuación posible.
+
+\subsection{La ecuación de Bellman, paso a paso}
+Condicionar primero en la acción da la media ponderada
+\begin{equation}
+V^\pi(s)=\sum_{a=0}^2\pi(a\mid s)\,Q^\pi(s,a).
+\label{eq:mezcla}
+\end{equation}
+Para obtener la segunda relación fijamos ahora una acción. La física produce el estado siguiente $S'$ y la recompensa $R$. Llamamos $P(ds',dr\mid s,a)$ a su distribución conjunta, o \emph{núcleo de transición}. En nuestro juego concentra toda su masa en la única salida de la simulación. Para el análisis representamos un punto ya resuelto por un estado absorbente $\partial$ con $V^\pi(\partial)=0$. Usando \eqref{eq:retorno} y la propiedad de la esperanza iterada,
+\begin{align}
+ Q^\pi(s,a)
+ &=\mathbb E_\pi[R+\gamma G_{t+1}\mid s,a]\notag\\
+ &=\mathbb E\bigl[R+\gamma V^\pi(S')\mid s,a\bigr]\notag\\
+ &=\int\left[r+\gamma\sum_b\pi(b\mid s')Q^\pi(s',b)\right]P(ds',dr\mid s,a).
+ \label{eq:bellman-pi}
+\end{align}
+La segunda línea usa la propiedad de Markov: una vez conocido $S'$, la continuación bajo $\pi$ se puede valorar desde ese estado. La tercera sustituye \eqref{eq:mezcla}. En el simulador determinista, para un paso sin tanto con sucesor $s'$, toda la expresión se reduce a $\gamma V^\pi(s')$. Esa igualdad explica cómo una devolución con recompensa inmediata cero puede tener valor.
+
+\paragraph{De evaluar una regla a buscar la mejor acción.}
+Si quedan cero pasos por jugar, el valor futuro es cero. Si queda uno, basta elegir la mayor recompensa inmediata. Si quedan dos, para cada primera acción sumamos la recompensa del primer paso y el mejor valor disponible en el segundo. La misma inducción define la transformación
+\begin{equation}
+ (\mathcal T f)(s,a)=\mathbb E\bigl[R+\gamma\max_b f(S',b)\mid s,a\bigr],
+ \qquad f(\partial,b)=0 .
+ \label{eq:operador}
+\end{equation}
+$f$ es una tabla candidata de valores futuros. Partiendo de $f_0=0$, $f_{n+1}=\mathcal T f_n$ da los valores óptimos para $n+1$ pasos. Como $|R|\le1$, descartar todo lo que venga después de $n$ pasos introduce un error a lo sumo $\gamma^n/(1-\gamma)$, que tiende a cero. La cota es uniforme en estado, acción y política. Así se llega al valor óptimo descontado $Q^*$ para el punto sin límite externo.
+
+\paragraph{Por qué el valor óptimo está bien definido.}
+Sean $f$ y $g$ dos funciones acotadas y $D=\|f-g\|_\infty$, la mayor discrepancia en valor absoluto (supremo) sobre todos los estados y acciones. En cualquier $s'$, toda acción $b$ satisface $f(s',b)\le g(s',b)+D$. Tomando el máximo a ambos lados y luego intercambiando $f$ y $g$, resulta
+\[
+  \left|\max_b f(s',b)-\max_b g(s',b)\right|\le D .
+\]
+Al restar \eqref{eq:operador} para las dos funciones, se cancela la misma recompensa. Tomar la esperanza de una diferencia acotada por $D$ en valor absoluto mantiene esa cota. El descuento da entonces
+\begin{equation}
+ \|\mathcal T f-\mathcal T g\|_\infty\le\gamma\|f-g\|_\infty .
+ \label{eq:contraccion}
+\end{equation}
+Por continuidad, el límite de la inducción satisface $Q^*=\mathcal T Q^*$. Por \eqref{eq:contraccion}, dos puntos fijos tendrían que distar como máximo $\gamma$ veces su propia distancia; con $\gamma<1$ eso obliga a que coincidan. El máximo existe porque solo hay tres acciones. Elegir una que maximice $Q^*(s,\cdot)$ en cada estado proporciona una política óptima para este criterio.
+
+\subsection{Cómo se aprende de una transición}
+Para evaluar exactamente \eqref{eq:operador} harían falta las continuaciones óptimas. El aprendizaje Q sustituye ese cálculo por una observación $(s,a,r,s')$ y usa las estimaciones actuales para valorar el sucesor. Sea $d=1$ cuando se ha marcado o encajado y $d=0$ en otro caso. En una tabla explícita, una observación proporciona el objetivo $y=r+\gamma(1-d)\max_b Q_k(s',b)$. Si se conserva una fracción $1-\alpha$ de la antigua estimación y se incorpora una fracción $\alpha$ del objetivo,
+\begin{equation}
+ Q_{k+1}(s,a)=(1-\alpha)Q_k(s,a)+\alpha y
+             =Q_k(s,a)+\alpha\bigl[y-Q_k(s,a)\bigr].
+ \label{eq:tabular}
+\end{equation}
+Por ejemplo, con valores \emph{ilustrativos} $Q_k(s,a)=0{,}30$, $r=0$, máximo siguiente $0{,}40$ y $\alpha=0{,}10$, se obtiene $y=0{,}396$. La nueva entrada es $0{,}3096$. Solo se ha recorrido una décima parte de la diferencia. Si se hubiera encajado un tanto, $y=-1$ y no habría continuación que valorar. Si se agota el tiempo, se conserva $d=0$ y se usa la última posición real anterior al reinicio.
+
+En un proceso de decisión de Markov finito con recompensas acotadas y descuento menor que uno, el resultado tabular requiere, entre otras hipótesis, visitas infinitas a cada pareja y tamaños de paso por pareja cuya suma diverja y cuya suma de cuadrados converja \cite{watkins}. Nuestra red entrena durante un presupuesto finito y cambia muchos valores al ajustar los mismos pesos. La desigualdad~\eqref{eq:contraccion} describe la transformación matemática exacta. La precisión de la red se estudia experimentalmente.

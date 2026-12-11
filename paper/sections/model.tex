@@ -1,0 +1,41 @@
+\section{La física que determina un punto}\label{sec:modelo}
+\subsection{De seis números al siguiente estado}
+Representamos el ancho y la altura de la pista por una unidad cada uno. Las velocidades se expresan como fracciones del desplazamiento máximo \emph{por paso} en su eje. Escribimos
+\[
+s=(x,y,u,v,p,q),\qquad (x,y)\in[0,1]^2,\quad u\in\{-1,1\},\quad
+v\in[-1,1],\quad p,q\in[h,1-h].
+\]
+Aquí $p$ y $q$ son las alturas de los centros de las palas izquierda y derecha. Cada pala cubre un intervalo de semilongitud $h=0{,}14$; su longitud completa es $0{,}28$. En cada saque se fija $x=p=q=0{,}5$. La altura $y$ se sortea uniformemente entre $0{,}15$ y $0{,}85$, el signo $u$ tiene dos valores equiprobables y $v$ se sortea uniformemente entre $-1$ y $1$. Los tres sorteos son independientes.
+
+Primero se mueven las palas. Para impedir que salgan de la pista usamos la proyección sobre un intervalo,
+$\operatorname{rec}(w;l,b)=\min(b,\max(l,w))$. Por ejemplo, si el centro pretende subir a $0{,}10$, se queda en $0{,}14$. Codificamos subir, quedarse y bajar con $a=0,1,2$ respectivamente. El desplazamiento izquierdo es $0{,}075(a-1)$, que toma precisamente un valor negativo, cero o positivo. Las dos actualizaciones son
+\begin{align}
+ p' &= \operatorname{rec}\bigl(p+0{,}075(a-1);h,1-h\bigr), \label{eq:pala}\\
+ q' &= \operatorname{rec}\bigl(q+\operatorname{rec}(y-q;-0{,}027,0{,}027);h,1-h\bigr).
+\end{align}
+El rival intenta recorrer la distancia vertical $y-q$, pero solo puede avanzar $0{,}027$ cada vez. Ambas palas permanecen fijas en sus nuevas posiciones durante el resto del paso.
+
+\subsection{El instante de contacto}
+En vuelo libre, al cabo de una fracción $\lambda\in[0,1]$ del paso la pelota estaría en $(x+0{,}055u\lambda,\;y+0{,}070v\lambda)$. Si la altura cruza el techo, la altura libre $\tilde y<0$ se refleja a $-\tilde y$ y la velocidad pasa a apuntar hacia abajo. Al cruzar el suelo, $\tilde y>1$ se refleja a $2-\tilde y$ y la velocidad apunta hacia arriba. En un contacto exacto con una pared se toma igualmente la dirección hacia el interior. Un tramo recto recorre como máximo $0{,}070$ alturas en un paso, de modo que basta una reflexión vertical por tramo.
+
+Para comprobar una pala interesa la altura de la pelota \emph{al cruzar su plano}. Sea $b=0$ si la pelota viaja a la izquierda y $b=1$ si viaja a la derecha. Resolviendo $x+0{,}055u\tau=b$ obtenemos
+\begin{equation}
+\tau=\frac{b-x}{0{,}055u}.
+\label{eq:tiempo}
+\end{equation}
+Si $\tau>1$, el cruce queda para otro paso. Si $\tau\le1$, se avanza hasta $\tau$, se aplica cualquier reflexión vertical previa y se obtiene la altura $y_c$. Sea $m$ el centro de la pala que defiende ese lado después de moverla. La pelota toca la pala si $m-h\le y_c\le m+h$, o, equivalentemente, si el desplazamiento relativo $z=(y_c-m)/h$ cumple $|z|\le1$. Un golpe centrado tiene $z=0$; el borde inferior corresponde a $z=1$.
+
+Tras una devolución, la velocidad se actualiza mediante
+\begin{equation}
+u^+=-u,\qquad v^+=\operatorname{rec}\bigl(0{,}35v_c+0{,}85z;-1,1\bigr).
+\label{eq:rebote}
+\end{equation}
+Aquí $v_c$ es la velocidad vertical justo antes del contacto. Esta mezcla de velocidad entrante y lugar de impacto es una regla de diseño del juego. Permite orientar la devolución golpeando cerca de un extremo. El simulador completa la fracción $1-\tau$ con la velocidad saliente. Con un avance horizontal máximo de $0{,}055$ no se puede llegar a la otra pala dentro del mismo paso.
+
+\paragraph{Dos contactos del saque observado.}
+Al comenzar el paso 10, $x\simeq0{,}005$, $y\simeq0{,}7749$, $u=-1$ y $v\simeq-0{,}8923$. La pala se queda en $m=0{,}785$. Por \eqref{eq:tiempo}, el impacto ocurre tras aproximadamente $0{,}091$ pasos. La altura de contacto es $0{,}7749-0{,}070\cdot0{,}8923\cdot0{,}091\simeq0{,}7692$. De ahí $z\simeq-0{,}113$: la pelota entra ligeramente por encima del centro y sale hacia la derecha con $v^+\simeq-0{,}4083$. En el paso 64 ocurre lo contrario. La pelota cruza el lado derecho a $0{,}8229$ y el borde inferior de la pala está en $0{,}6750+0{,}14=0{,}8150$. Por unos $0{,}0079$ de altura, el rival encaja el tanto.
+
+\subsection{Qué información necesita el agente}
+Una vez elegido $a$, las seis coordenadas determinan el vuelo, el movimiento del rival y la recompensa. Las palas carecen de inercia y el rival solo usa el estado actual. Esta suficiencia del presente es la \emph{propiedad de Markov}. La implementación redondea las seis componentes a precisión de 32 bits al final de cada paso y emplea esos valores en el siguiente. El saque introduce azar en el estado inicial; dado ese estado, los movimientos físicos son deterministas.
+
+Al fallar el rival se obtiene $+1$; al fallar la pala izquierda, $-1$; cualquier devolución vale cero. Un tanto termina el episodio. Además, el programa interrumpe un intercambio si alcanza 300 pasos sin tanto: el marcador queda a cero y se inicia otro saque. Saber si se ha alcanzado ese límite requiere un contador además de las coordenadas. El objetivo de aprendizaje descrito a continuación corresponde al punto físico que podría continuar. El porcentaje de victorias observado sí exige marcar dentro del límite. Si hay un tanto justo en el paso 300, prevalece el tanto.

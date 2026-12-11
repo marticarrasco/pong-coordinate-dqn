@@ -1,0 +1,105 @@
+{
+  "records": [
+    {
+      "seed": 101,
+      "old_wins": 126,
+      "losses": 16,
+      "old_caps": 58,
+      "saved_wins": 10,
+      "saved_caps": 6,
+      "new_wins": 136,
+      "new_caps": 64,
+      "corrections": 20,
+      "filtered_ticks": 36649
+    },
+    {
+      "seed": 102,
+      "old_wins": 138,
+      "losses": 47,
+      "old_caps": 15,
+      "saved_wins": 30,
+      "saved_caps": 17,
+      "new_wins": 168,
+      "new_caps": 32,
+      "corrections": 61,
+      "filtered_ticks": 26232
+    },
+    {
+      "seed": 103,
+      "old_wins": 120,
+      "losses": 13,
+      "old_caps": 67,
+      "saved_wins": 6,
+      "saved_caps": 7,
+      "new_wins": 126,
+      "new_caps": 74,
+      "corrections": 13,
+      "filtered_ticks": 35866
+    },
+    {
+      "seed": 104,
+      "old_wins": 154,
+      "losses": 11,
+      "old_caps": 35,
+      "saved_wins": 9,
+      "saved_caps": 2,
+      "new_wins": 163,
+      "new_caps": 37,
+      "corrections": 13,
+      "filtered_ticks": 28886
+    },
+    {
+      "seed": 105,
+      "old_wins": 124,
+      "losses": 1,
+      "old_caps": 75,
+      "saved_wins": 0,
+      "saved_caps": 1,
+      "new_wins": 124,
+      "new_caps": 76,
+      "corrections": 1,
+      "filtered_ticks": 37517
+    }
+  ],
+  "mean_gain_pp": 5.5,
+  "sd_gain_pp": 5.656854249492381,
+  "remaining_histogram": {
+    "1": 78,
+    "2": 1,
+    "5": 2,
+    "6": 1,
+    "9": 4,
+    "10": 2
+  },
+  "median_remaining": 1.0,
+  "example": {
+    "train_seed": 101,
+    "original": {
+      "seed": "120002",
+      "tick": "201",
+      "remaining": "10",
+      "height": "0.02013174978745748",
+      "paddle": "0.8600000143051147",
+      "x": "0.49999886751174927",
+      "ball_y": "0.49669939279556274",
+      "v": "-0.8121650815010071",
+      "proposed": "1",
+      "executed": "1",
+      "viable": "0"
+    },
+    "corrected": {
+      "seed": "120002",
+      "tick": "201",
+      "remaining": "10",
+      "height": "0.02013174978745748",
+      "paddle": "0.8600000143051147",
+      "x": "0.49999886751174927",
+      "ball_y": "0.49669939279556274",
+      "v": "-0.8121650815010071",
+      "proposed": "1",
+      "executed": "0",
+      "viable": "0"
+    },
+    "final": "0"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "run_id": "main-fixed-101",
+  "seed": 101,
+  "step_budget": 60000,
+  "source_sha256": "0b63e73b2b5b9c8b1171b84c1f19b778ce6e4f9729fdfd2b9795fd3084564d3e",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "device": "cpu",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "started": "2026-12-08T09:07:42.874424+00:00",
+  "command": [
+    "C:\\Users\\marti\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "scripts/study.py",
+    "configs/main.json"
+  ],
+  "checkpoints": [
+    {
+      "path": "recovery-1.pt",
+      "step": 60000,
+      "sha256": "7d39a26ea23f28c3b7f6e596718a0febf92e6e48406170630686c25feac7e736",
+      "size": 1647349,
+      "generation": 13
+    },
+    {
+      "path": "recovery-0.pt",
+      "step": 55000,
+      "sha256": "efb2969551a6da1b0596c86f3e605e402be8fc7a5907d66c976024dd2b41b73f",
+      "size": 1646837,
+      "generation": 12
+    }
+  ],
+  "status": "completed",
+  "ended": "2026-12-08T09:08:02.592312+00:00"
+}

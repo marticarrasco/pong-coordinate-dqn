@@ -1,0 +1,65 @@
+\section{Cómo se ajusta la red con experiencias pasadas}
+\subsection{Una función con tres salidas}
+Dos posiciones de la pelota pueden diferir en una fracción diminuta y exigir una respuesta parecida. Una tabla tendría que mantener una entrada por estado y acción visitados. Una \emph{red Q profunda} (DQN, por sus siglas en inglés) comparte parámetros entre posiciones. Su entrada es el vector columna $s$ de seis números. A través de dos capas intermedias produce tres salidas simultáneas:
+\begin{align}
+ h_1&=\sigma(W_1s+b_1), & W_1&\in\mathbb R^{64\times6},\notag\\
+ h_2&=\sigma(W_2h_1+b_2), & W_2&\in\mathbb R^{64\times64},\notag\\
+ Q_\theta(s)&=W_3h_2+b_3, & W_3&\in\mathbb R^{3\times64}.
+ \label{eq:red}
+\end{align}
+Cada fila de $W_1$ multiplica las seis coordenadas por seis pesos, suma los productos y añade un sesgo. La función $\sigma(z)=\max(0,z)$, llamada ReLU, conserva las componentes positivas y anula las negativas. Aplicarla entre capas permite que el efecto de mover una pala dependa de qué combinaciones de posición y velocidad estén activas. La última capa es lineal: una salida puede ser negativa y las tres salidas no están obligadas a sumar uno. El conjunto de pesos y sesgos $\theta$ contiene
+\[
+ (6\cdot64+64)+(64\cdot64+64)+(64\cdot3+3)
+ =448+4160+195=4803
+\]
+parámetros. Al tomar la decisión inicial del saque se comparan las tres salidas; al aprender de esa decisión solo se compara con el objetivo la salida correspondiente a \emph{bajar}.
+
+\subsection{Qué acciones y experiencias ve el algoritmo}
+Una política que siempre elige su mayor predicción desde el principio puede ignorar acciones que aún no ha aprendido a valorar. Durante el entrenamiento se sortea con probabilidad $\epsilon$ una acción uniforme entre las tres; en caso contrario se usa $g(s)$, la primera acción que alcanza el valor máximo. Así,
+\[
+ \Pr(A=a\mid s)=(1-\epsilon)\mathbf1_{\{a=g(s)\}}+\epsilon/3 .
+\]
+El indicador $\mathbf1$ vale uno si la condición se cumple y cero si no. Incluso un sorteo uniforme puede seleccionar $g(s)$. Con $\epsilon=0{,}05$ la acción preferida sale el $96{,}67\,\%$ de las veces; cada alternativa, el $1{,}67\,\%$ aproximadamente. En la prueba final se elige siempre $g(s)$.
+
+Después de mover la pala se guarda una fila $(s,a,r,s',d)$ en una memoria circular. Cuando se llena, cada nueva fila sustituye a la más antigua. En la condición de referencia hay capacidad para 20\,000 transiciones. Si hay $m$ filas disponibles, se eligen $B=64$ distintas al azar. La probabilidad de inclusión de cada fila es $B/m$: por simetría todas tienen la misma probabilidad y la suma de esas probabilidades debe ser el número seleccionado. Así, un mismo ajuste puede incluir tanto la primera devolución de un punto como el desenlace de otro. Un evento frecuente en la experiencia también ocupa más filas de la memoria.
+
+\subsection{Del objetivo al gradiente}
+Denotemos por $\theta$ los pesos que se están ajustando y por $\bar\theta$ una copia que se mantiene fija durante un intervalo. Para la fila $i$ del lote calculamos
+\begin{equation}
+ y_i=r_i+\gamma(1-d_i)\max_b Q_{\bar\theta}(s'_i,b),\qquad
+ e_i=Q_\theta(s_i,a_i)-y_i .
+ \label{eq:objetivo}
+\end{equation}
+La primera red que aparece en esta ecuación estima lo que se podría obtener a continuación; la segunda entrega la predicción que se quiere corregir ahora. Llamamos $e_i$ al error con signo. Un $e_i>0$ indica que el valor asignado a la acción supera el objetivo. La copia fija evita que el siguiente ajuste de $\theta$ mueva de inmediato ambos lados de la comparación.
+
+La pérdida de Huber, con umbral uno y promedio sobre el lote, es
+\begin{equation}
+ L_B(\theta)=\frac{1}{B}\sum_{i=1}^{B}\ell(e_i),
+ \qquad \ell(e)=
+ \begin{cases}
+  e^2/2,& |e|\le1,\\
+  |e|-1/2,& |e|>1.
+ \end{cases}
+ \label{eq:huber}
+\end{equation}
+Para errores pequeños, derivar $e^2/2$ produce la pendiente $e$. Para los grandes, derivar $|e|$ produce $+1$ o $-1$. Las pendientes coinciden en los puntos de unión. Durante la derivación se considera que $y_i$ es constante, por lo que la regla de la cadena da
+\begin{equation}
+ \nabla_\theta L_B
+ =\frac{1}{B}\sum_i \operatorname{rec}(e_i;-1,1)\,
+             \nabla_\theta Q_\theta(s_i,a_i).
+ \label{eq:gradiente}
+\end{equation}
+Este cálculo se llama \emph{semigradiente}: al diferenciar se sigue la rama de la predicción y se detiene el gradiente en el objetivo. Se mantiene esta convención incluso en la variante que calcula ambas predicciones con los pesos en línea.
+
+\paragraph{Cómo afecta una derrota a un peso.}
+Supongamos, como ejemplo numérico, que la acción elegida tiene valor $-0{,}3$ y termina en derrota. Entonces $y=-1$, $e=0{,}7$ y la pérdida de esa fila es $0{,}7^2/2=0{,}245$. El sesgo de la salida elegida se suma directamente en \eqref{eq:red}, por lo que su derivada sobre esa salida es uno. La contribución al gradiente de dicho sesgo es $0{,}7/64$: un descenso en esa dirección reduce el valor de la acción. Para un peso de la misma fila de $W_3$ la contribución es $(0{,}7/64)h_{2,j}$, donde $h_{2,j}$ es la activación que multiplica a ese peso. Las demás filas del lote aportan sus propios términos antes de realizar el ajuste. La cota sobre la pendiente de Huber limita la influencia del error escalar; el tamaño del gradiente también depende de las activaciones.
+
+\paragraph{El tamaño del ajuste.}
+Adam \cite{adam} adapta cada componente del paso a la magnitud reciente de sus gradientes. Para el gradiente de lote $g_k$ en la actualización $k$, parte de $m_0=v_0=0$ y calcula, componente a componente,
+\begin{align*}
+ m_k&=\beta_1m_{k-1}+(1-\beta_1)g_k,&
+ v_k&=\beta_2v_{k-1}+(1-\beta_2)g_k^2,\\
+ \widehat m_k&=m_k/(1-\beta_1^k),&
+ \widehat v_k&=v_k/(1-\beta_2^k).
+\end{align*}
+El nuevo parámetro es $\theta_k=\theta_{k-1}-\eta\,\widehat m_k/(\sqrt{\widehat v_k}+\varepsilon_{\rm num})$. El numerador suaviza la dirección del gradiente; el denominador escala el paso según su segundo momento. Las correcciones compensan la inicialización de las medias en cero. Aquí $\eta=10^{-3}$, $\beta_1=0{,}9$, $\beta_2=0{,}999$ y $\varepsilon_{\rm num}=10^{-8}$. Esta última constante evita dividir por cero y cumple una función distinta de la probabilidad de exploración $\epsilon$. El entrenamiento usa Adam sin penalización de pesos ni recorte del gradiente.

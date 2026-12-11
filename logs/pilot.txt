@@ -1,0 +1,9 @@
+2026-12-08T09:01:33.249613+00:00 pilot-vanilla-31 running
+results\runs\pilot-vanilla-31 {'step': 30000, 'updates': 7373, 'epsilon': 0.050000000000000044, 'wins': 219, 'losses': 290, 'timeouts': 18, 'last_loss': 0.011308924295008183, 'mean_loss': 0.008230994951386714}
+2026-12-08T09:01:43.476138+00:00 pilot-vanilla-31 completed
+2026-12-08T09:01:43.476138+00:00 pilot-vanilla-32 running
+results\runs\pilot-vanilla-32 {'step': 30000, 'updates': 7373, 'epsilon': 0.050000000000000044, 'wins': 186, 'losses': 249, 'timeouts': 26, 'last_loss': 0.0010741822188720107, 'mean_loss': 0.006747687872895052}
+2026-12-08T09:01:52.825605+00:00 pilot-vanilla-32 completed
+2026-12-08T09:01:52.825605+00:00 pilot-vanilla-33 running
+results\runs\pilot-vanilla-33 {'step': 30000, 'updates': 7373, 'epsilon': 0.050000000000000044, 'wins': 221, 'losses': 302, 'timeouts': 13, 'last_loss': 0.003388688899576664, 'mean_loss': 0.007950633109126836}
+2026-12-08T09:02:02.045015+00:00 pilot-vanilla-33 completed

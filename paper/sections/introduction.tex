@@ -1,0 +1,27 @@
+\section{Una decisión vista desde la pista}\label{sec:inicio}
+La pala que aprende está a la izquierda. Puede subir, quedarse quieta o bajar. La pala derecha sigue la altura de la pelota, con una velocidad máxima conocida. Una observación es una fotografía numérica del juego; un \emph{paso} es el intervalo entre dos decisiones consecutivas. Un \emph{punto} comprende todos los pasos desde el saque hasta un tanto o hasta el límite de tiempo.
+
+Consideremos el primer saque de la prueba final del modelo de referencia entrenado con la semilla 101. Una semilla es un entero que permite reproducir las elecciones de un generador pseudoaleatorio. La semilla del saque, 90000, determina la misma posición y velocidad iniciales para todos los jugadores comparados. Antes de que se tome la primera decisión, el simulador entrega, redondeando,
+\begin{equation}
+s_0=(\underbrace{0{,}500;\;0{,}663}_{\text{posición de la pelota}},
+      \underbrace{-1;\;0{,}892}_{\text{velocidad en unidades del juego}},
+      \underbrace{0{,}500;\;0{,}500}_{\text{centros de las palas}}).
+\label{eq:saque}
+\end{equation}
+El eje horizontal crece hacia la derecha y el vertical hacia abajo. Una altura de $0{,}663$ equivale al 66,3\,\% de la altura de la pista medida desde el techo. El signo negativo de la tercera componente indica que la pelota se acerca a la pala izquierda. El signo positivo de la cuarta indica que baja.
+
+La red ya entrenada asigna a \emph{subir, quedarse, bajar}, en ese orden, los valores $0{,}6095$, $0{,}6489$ y $0{,}6612$. Elige bajar porque el tercero es el mayor. Son estimaciones de la recompensa futura que se puede obtener desde cada decisión. Para ver por qué hace falta estimar el futuro, basta con calcular el primer paso. La pelota avanza $0{,}055$ anchos de pista hacia la izquierda y $0{,}070\cdot0{,}8923$ alturas hacia abajo. La pala izquierda baja $0{,}075$ y la derecha baja hasta donde permite su velocidad. Queda
+\[
+  x_1=0{,}500-0{,}055=0{,}445,\qquad
+  y_1\simeq0{,}6630+0{,}0625=0{,}7255,\qquad
+  p_1=0{,}575,\quad q_1=0{,}527 .
+\]
+En ese instante la recompensa es cero. También habría sido cero si la pala se hubiese quedado quieta. La diferencia es dónde estará situada cuando llegue la pelota. Esta separación entre el momento de actuar y el momento de recibir la recompensa es el problema de aprendizaje de este artículo.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.83\linewidth]{figures/saque.pdf}
+\caption{Trayectoria reproducida del saque de la ecuación~\eqref{eq:saque}. Cada marca es la posición de la pelota en un instante de decisión o al finalizar el punto. Los segmentos conectan muestras; el contacto exacto con una pared o una pala puede ocurrir entre dos marcas.}\label{fig:saque}
+\end{figure}
+
+La primera devolución ocurre en el paso 10. El rival devuelve la pelota en el 28 y la pala izquierda vuelve a golpearla en el 46. El punto termina en el 64, cuando la pelota pasa junto a la pala derecha. El mismo intercambio servirá para explicar dos preguntas diferentes: cómo calcula el simulador si ha habido contacto y cómo aprovecha el agente un único tanto para aprender decisiones tomadas muchos pasos antes.
+\input{sections/related}

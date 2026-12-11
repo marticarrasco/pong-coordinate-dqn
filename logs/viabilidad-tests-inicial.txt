@@ -1,0 +1,9 @@
+test_action_preservation_and_order (test_viability.ViabilityTests.test_action_preservation_and_order) ... ok
+test_grazing_and_float32_plane (test_viability.ViabilityTests.test_grazing_and_float32_plane) ... ok
+test_guaranteed_envelope_and_shortfall (test_viability.ViabilityTests.test_guaranteed_envelope_and_shortfall) ... ok
+test_mask_matches_full_enumeration (test_viability.ViabilityTests.test_mask_matches_full_enumeration) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.457s
+
+OK

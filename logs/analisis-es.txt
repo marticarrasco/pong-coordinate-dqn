@@ -1,0 +1,47 @@
+[
+  {
+    "variant": "vanilla",
+    "win": 0.664,
+    "sd": 0.042190046219457954,
+    "delta": 0.0,
+    "delta_sd": 0.0,
+    "timeout": 0.25,
+    "reward": 0.578,
+    "match": 1.0,
+    "movement": 0.09416666666666668
+  },
+  {
+    "variant": "online",
+    "win": 0.726,
+    "sd": 0.09528903399657278,
+    "delta": 0.061999999999999986,
+    "delta_sd": 0.12397580409095961,
+    "timeout": 0.218,
+    "reward": 0.67,
+    "match": 1.0,
+    "movement": 0.11500000000000002
+  },
+  {
+    "variant": "recent",
+    "win": 0.468,
+    "sd": 0.17239489551607962,
+    "delta": -0.19599999999999998,
+    "delta_sd": 0.20743673734418405,
+    "timeout": 0.004,
+    "reward": -0.06,
+    "match": 0.34,
+    "movement": 0.1975
+  },
+  {
+    "variant": "fixed",
+    "win": 0.7000000000000001,
+    "sd": 0.06633249580710801,
+    "delta": 0.03600000000000003,
+    "delta_sd": 0.08018728078691782,
+    "timeout": 0.284,
+    "reward": 0.684,
+    "match": 1.0,
+    "movement": 0.10333333333333333
+  }
+]
+controls {'random': {'points': 100, 'wins': 14, 'losses': 86, 'timeouts': 0, 'point_win': 0.14, 'mean_reward': -0.72, 'ticks': 2477, 'matches': 10, 'match_wins': 0, 'match_draws': 0, 'match_losses': 10, 'match_win': 0.0}, 'reactive': {'points': 100, 'wins': 58, 'losses': 0, 'timeouts': 42, 'point_win': 0.58, 'mean_reward': 0.58, 'ticks': 19011, 'matches': 10, 'match_wins': 10, 'match_draws': 0, 'match_losses': 0, 'match_win': 1.0}}

@@ -1,0 +1,17 @@
+{
+  "seeds": [
+    90007,
+    90015,
+    90027,
+    90028,
+    90041,
+    90047,
+    90051,
+    90054,
+    90057,
+    90085
+  ],
+  "count": 10,
+  "points": 100,
+  "interpretation": "exploratory geometry diagnostic"
+}

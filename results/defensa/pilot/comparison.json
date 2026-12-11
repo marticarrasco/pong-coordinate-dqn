@@ -1,0 +1,100 @@
+{
+  "records": [
+    {
+      "seed": 101,
+      "old_wins": 4,
+      "losses": 1,
+      "old_caps": 0,
+      "saved_wins": 1,
+      "saved_caps": 0,
+      "new_wins": 5,
+      "new_caps": 0,
+      "corrections": 1,
+      "filtered_ticks": 321
+    },
+    {
+      "seed": 102,
+      "old_wins": 3,
+      "losses": 1,
+      "old_caps": 1,
+      "saved_wins": 1,
+      "saved_caps": 0,
+      "new_wins": 4,
+      "new_caps": 1,
+      "corrections": 1,
+      "filtered_ticks": 630
+    },
+    {
+      "seed": 103,
+      "old_wins": 3,
+      "losses": 0,
+      "old_caps": 2,
+      "saved_wins": 0,
+      "saved_caps": 0,
+      "new_wins": 3,
+      "new_caps": 2,
+      "corrections": 0,
+      "filtered_ticks": 866
+    },
+    {
+      "seed": 104,
+      "old_wins": 3,
+      "losses": 0,
+      "old_caps": 2,
+      "saved_wins": 0,
+      "saved_caps": 0,
+      "new_wins": 3,
+      "new_caps": 2,
+      "corrections": 0,
+      "filtered_ticks": 684
+    },
+    {
+      "seed": 105,
+      "old_wins": 4,
+      "losses": 0,
+      "old_caps": 1,
+      "saved_wins": 0,
+      "saved_caps": 0,
+      "new_wins": 4,
+      "new_caps": 1,
+      "corrections": 0,
+      "filtered_ticks": 776
+    }
+  ],
+  "mean_gain_pp": 8.0,
+  "sd_gain_pp": 10.954451150103322,
+  "remaining_histogram": {
+    "1": 2
+  },
+  "median_remaining": 1.0,
+  "example": {
+    "train_seed": 101,
+    "original": {
+      "seed": "119994",
+      "tick": "10",
+      "remaining": "1",
+      "height": "0.29725962072693984",
+      "paddle": "0.3649999797344208",
+      "x": "0.004999957513064146",
+      "ball_y": "0.29212963581085205",
+      "v": "0.8061473369598389",
+      "proposed": "2",
+      "executed": "2",
+      "viable": "01"
+    },
+    "corrected": {
+      "seed": "119994",
+      "tick": "10",
+      "remaining": "1",
+      "height": "0.29725962072693984",
+      "paddle": "0.3649999797344208",
+      "x": "0.004999957513064146",
+      "ball_y": "0.29212963581085205",
+      "v": "0.8061473369598389",
+      "proposed": "2",
+      "executed": "1",
+      "viable": "01"
+    },
+    "final": "1"
+  }
+}

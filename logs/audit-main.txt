@@ -1,0 +1,21 @@
+main-vanilla-101 60000 verified
+main-vanilla-102 60000 verified
+main-vanilla-103 60000 verified
+main-vanilla-104 60000 verified
+main-vanilla-105 60000 verified
+main-online-101 60000 verified
+main-online-102 60000 verified
+main-online-103 60000 verified
+main-online-104 60000 verified
+main-online-105 60000 verified
+main-recent-101 60000 verified
+main-recent-102 60000 verified
+main-recent-103 60000 verified
+main-recent-104 60000 verified
+main-recent-105 60000 verified
+main-fixed-101 60000 verified
+main-fixed-102 60000 verified
+main-fixed-103 60000 verified
+main-fixed-104 60000 verified
+main-fixed-105 60000 verified
+Training source SHA-256 8e7b5a0bb4b3b4b75b757f49b265e8d5c75fbc95c650386db9eb5d8ba7cc11a5

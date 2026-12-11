@@ -1,0 +1,9 @@
+{
+  "seed": 120000,
+  "points": 200,
+  "mode": "filtrada",
+  "train_seed": 104,
+  "policy_sha256": "be019fc6840308aed5c5235a14eafdf47468264d93849fc364b301665ad3618d",
+  "protocol_sha256": "9bcaed9ee2ae3302953d89e47ce20e0e4c9092c64fcafc65630028ed94242f9a",
+  "driver_sha256": "f0f6150f9c050cc5bf17cc95725a573c42c2b94cec029fd53cba3b6c54f69e53"
+}

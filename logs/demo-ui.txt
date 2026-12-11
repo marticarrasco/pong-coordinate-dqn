@@ -1,0 +1,2 @@
+play Tk image, action handler, pause, close verified
+watch Tk image, action handler, pause, close verified

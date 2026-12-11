@@ -1,0 +1,20 @@
+\section{Guía de símbolos}
+\begin{center}\small
+\begin{tabular}{p{.21\linewidth}p{.69\linewidth}}
+\toprule
+Símbolo & Qué representa en una jugada\\\midrule
+$t,\;s,\;a$ & Instante de decisión, estado observado y acción elegida.\\
+$x,y;\;u,v$ & Posición horizontal y vertical de la pelota; componentes de velocidad escaladas. La velocidad física por paso es $(0{,}055u,0{,}070v)$.\\
+$p,q;\;h$ & Alturas de los centros de las palas y mitad de su longitud.\\
+$\tau,\;z$ & Fracción del paso hasta la pala y distancia del impacto a su centro en unidades de $h$.\\
+$r,\;d$ & Recompensa del paso e indicador de tanto terminal.\\
+$\pi(a\mid s),\;P$ & Regla que selecciona acciones y ley que determina su consecuencia.\\
+$\gamma,\;G_t$ & Peso que conserva cada paso adicional y suma de las recompensas futuras con ese descuento.\\
+$V^\pi,\;Q^\pi,\;Q^*$ & Valor antes de elegir, valor tras fijar la primera acción y mejor valor alcanzable.\\
+$\theta,\;\bar\theta$ & Parámetros de la red que se ajusta y de su copia objetivo.\\
+$\epsilon,\;B$ & Probabilidad de sortear una acción y número de experiencias usadas por ajuste.\\
+$y_i,\;e_i$ & Objetivo de aprendizaje para la fila $i$ y diferencia entre predicción y objetivo. Aquí $y_i$ designa un valor de entrenamiento; en la geometría $y$ es una altura.\\
+$W,L,C$ & Victorias, derrotas e interrupciones por tiempo de una política en una serie de saques.\\
+\bottomrule
+\end{tabular}
+\end{center}

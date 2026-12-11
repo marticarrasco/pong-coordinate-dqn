@@ -1,0 +1,19 @@
+test_bounds_actions (test_env.PhysicsTests.test_bounds_actions) ... ok
+test_scoring_and_finished_guard (test_env.PhysicsTests.test_scoring_and_finished_guard) ... ok
+test_seeded_policies_and_projection_parity (test_env.PhysicsTests.test_seeded_policies_and_projection_parity) ... ok
+test_swept_paddle_contact (test_env.PhysicsTests.test_swept_paddle_contact) ... ok
+test_truncation_and_precedence (test_env.PhysicsTests.test_truncation_and_precedence) ... ok
+test_wall_before_paddle (test_env.PhysicsTests.test_wall_before_paddle) ... ok
+test_draw_and_timeout_accounting (test_evaluation.EvaluationTests.test_draw_and_timeout_accounting) ... ok
+test_repeatable (test_evaluation.EvaluationTests.test_repeatable) ... ok
+test_model_and_target_cadence (test_training.LearningTests.test_model_and_target_cadence) ... ok
+test_replay_wrap_and_recent (test_training.LearningTests.test_replay_wrap_and_recent) ... ok
+C:\Users\marti\AppData\Local\Temp\tmpqyqyphi8\full {'step': 48, 'updates': 11, 'epsilon': 0.99715, 'wins': 0, 'losses': 1, 'timeouts': 0, 'last_loss': 0.001464984961785376, 'mean_loss': 0.015443504687441005}
+C:\Users\marti\AppData\Local\Temp\tmpqyqyphi8\split {'step': 48, 'updates': 11, 'epsilon': 0.99715, 'wins': 0, 'losses': 1, 'timeouts': 0, 'last_loss': 0.001464984961785376, 'mean_loss': 0.015443504687441005}
+test_split_recovery_and_fallback (test_training.LearningTests.test_split_recovery_and_fallback) ... ok
+test_terminal_and_external_cutoff (test_training.LearningTests.test_terminal_and_external_cutoff) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.875s
+
+OK

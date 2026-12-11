@@ -1,0 +1,9 @@
+{
+  "seed": 120000,
+  "points": 200,
+  "mode": "original",
+  "train_seed": 105,
+  "policy_sha256": "4760733be2a8c884fb4441fbbc3f396b66161c77e308bb58f593de7545cd28c2",
+  "protocol_sha256": "9bcaed9ee2ae3302953d89e47ce20e0e4c9092c64fcafc65630028ed94242f9a",
+  "driver_sha256": "f0f6150f9c050cc5bf17cc95725a573c42c2b94cec029fd53cba3b6c54f69e53"
+}

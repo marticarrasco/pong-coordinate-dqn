@@ -1,0 +1,72 @@
+{
+  "original-101": {
+    "events.csv": "65c6fdb4ed8519558bbe8c1ebcbc6de1a82c1f98e6abde84eae5370da80e2eb8",
+    "evaluation.csv": "a9e2f3af4b0ba9053d203c455dd17d8f19a0b513996c6fb00f1e9825d555ebd0",
+    "config.yaml": "2093d5994e6fb6fa818fe45faafa34fea96f9ddc5abaabac125bdb7df289a19e",
+    "summary.json": "3247041ca1e2be20f045253adef1562971ab1b659f90090929b8956b824ca272",
+    "manifest.json": "a32e9c91a3edc740118497c06bec25ef0cabe9ea44489b5ac6431ad83fe59e65"
+  },
+  "filtrada-101": {
+    "events.csv": "cbc72bed3aeae815f603263b762cdb803fb4a4a71b5a1efa4e0f6f5f06866346",
+    "evaluation.csv": "d2d84618dc107261e9ea8783fcf234c9c034f440118ffc2535cce80aac6f651c",
+    "config.yaml": "7e13da01528935f144e9b76052b15fc8e8d551e21d4a78b6253678a850f0aec7",
+    "summary.json": "7ba92ec272dd5c9358b72302824f889782a8ae8f438563c2c0f52df10f77b7fd",
+    "manifest.json": "1d16bb8464d554fecc6ec7d26202c9ef3c6f0db00deaaa8e23aca1da2ba32cfb"
+  },
+  "original-102": {
+    "events.csv": "3a72aeb2a82b8ed0525a73eec6058d8c9939278f70ad8e00077d26db64815c75",
+    "evaluation.csv": "6b55ff94fe1df0c3a2b0fbc2ca0d410545f7056645197f7eb39fd0616333bc1e",
+    "config.yaml": "54cf64fcc347c96f6d15a482d85e67586b8daba56e55535ff76f05154454a036",
+    "summary.json": "1c9e97563f667eadef71fd6d35ff9cbffa0f32fafc60c6cdabfdb79f4c8dd51c",
+    "manifest.json": "12f6efb6ad9a7cc338d5cdc18036cf5f05da4e0efda0d8e81f7fe1c8dea2678d"
+  },
+  "filtrada-102": {
+    "events.csv": "68a083294bf6e7fa7380ec14e656145f9eed8887eec8572edfe7890ce9e0e1c8",
+    "evaluation.csv": "5f7727ac65e6ab8b6d20dbbbb52714c32ce3c4122b510b3301ce5c20e102a8ac",
+    "config.yaml": "a4b42fc4fb60b80ae066b33085861354d6a2349f20523b4ee6d400d0a493a872",
+    "summary.json": "ad9c2835ae1650bb53c3e7275673d82ba9cdc82405feff6c5ce8bd38b37cb992",
+    "manifest.json": "9ae9e263a07b5019987417d71ba72cf44b48cb51a376cb72f0e90d818ca1e9b5"
+  },
+  "original-103": {
+    "events.csv": "59aa6f9ccf83b3fb9407c9910bfd30b11d33e6e4cf722d2b3052dfdfc977c23a",
+    "evaluation.csv": "3364ccab3857a59ec7824d275fe6b5aed8ae8a6235277825736b8d700ef02056",
+    "config.yaml": "3d87aa911d4eb7f0186856b9123a7cb9411a2c2452664b9f272159cbd426d78a",
+    "summary.json": "3384fd37bbea817f64a866a54a470cfe5b58b5e534ec0cfed1d17fab63c7f283",
+    "manifest.json": "7252266dcc216c132410cf87fcc036e51d8eb86a5e0073c6c97ac151b2e374ee"
+  },
+  "filtrada-103": {
+    "events.csv": "70afc98ac239d551da1fbe5d60fd14844a4d78561bc56781754ce2e8995f5de3",
+    "evaluation.csv": "0dfb58a6aeba86d8f5d36927c646caa49fb25bfa19cecfd32dacd07ac3d7008b",
+    "config.yaml": "dd04b440f81e329f5a0aca53f9ac0ab822da12e735660b996f687ee7beba6a72",
+    "summary.json": "ef61c8c3aff2e03dd4516356352e32b1a035141e298537cb4bf6e4acb1a3106b",
+    "manifest.json": "b01a9b30df54969b19fe313ee2c55d2b6c7ea1988aef9d6062e1553f8ae89d03"
+  },
+  "original-104": {
+    "events.csv": "d5abf8d54a10cfeeed846c22b0a7224888320e794e93b5ecd7c9705b4100dc37",
+    "evaluation.csv": "ca66db38465cdc56f6690d61bc37e3a0768fe151e7f714ed4666bc60a158a729",
+    "config.yaml": "b503fa5d33f8ecf7a31308b7f674efbc8bc5abbdd1f0a78a2835fb31a7a66405",
+    "summary.json": "63d7decc4b93a5219b8e8fd0a9d61e153f42ada9bfecb7ee71a52f47433dff5b",
+    "manifest.json": "a6d2f185c4c8dba8ecbc3cad0139cb784b713354e1d06bad5bf96fe358be1c7f"
+  },
+  "filtrada-104": {
+    "events.csv": "d21eee7ecc2261d3f30c25ab3d816f938d602a8686cfaa1f1e56a0ddbdbf2a31",
+    "evaluation.csv": "899e820c38eabe14973d2535976cd410b669ebb2abc87d0b9480afbcf60bb949",
+    "config.yaml": "beda850bd0d8c2a090c855dd2143a400c12b58248f84e63e0c8a058f8ad4759e",
+    "summary.json": "19db0136e33b5afd279f6ec9306f8bc6c975c746cc756f30844de0abdc007381",
+    "manifest.json": "fd5ebdd2c0993c88b485fab1580309ec402d9f8f5b9ac74e6e9633c2d9071fd9"
+  },
+  "original-105": {
+    "events.csv": "14486678edc8aa47ec72fb2c2f4b7cfb62e7c5dc5caa2bcc8f1c51deafb29d60",
+    "evaluation.csv": "db174c9d9df8a71aec907059b5770a5b60f22dc7887959e5da17f6ae2bce84e4",
+    "config.yaml": "bbfa05f7a2dba75d26e93b226c4f081794957c3edf579ab646ba3fc2b03b5e92",
+    "summary.json": "5281b0da227153a09b77ab3ca54bcb106889b5b8618c4435467eb7b0d8dc1685",
+    "manifest.json": "875c17674ae9337cae202a3c74998f59cc65d7264cfdd85987b67cd9de3324a5"
+  },
+  "filtrada-105": {
+    "events.csv": "1f8fe52aa1e565a2cb42f1f17c0456191241e9a848e4f5d2b7c12085caf52ca5",
+    "evaluation.csv": "bd3e61586480c9ca15707db257b40132da38505a150ded1001347dff5814a85e",
+    "config.yaml": "6732cc7c2b0b177fe89adc07257cce5b0c3ff7d03368996de84bc51fbeb16fa6",
+    "summary.json": "961f518f96d4037621d30f129cc11d705a37d6f108707bd7fd544184113688b4",
+    "manifest.json": "51191f71d614ffd138a6603d45178079e2a33b8d8392d464794377552b251af1"
+  }
+}

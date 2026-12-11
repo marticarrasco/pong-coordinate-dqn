@@ -1,0 +1,41 @@
+{
+  "run_id": "smoke-17",
+  "seed": 17,
+  "step_budget": 1024,
+  "source_sha256": "4608e890903a9ca3d0266a0a2243212012af7cac022d04241f6d20db7cf4e0c0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "device": "cpu",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "started": "2026-12-08T09:00:41.842574+00:00",
+  "command": [
+    "C:\\Users\\marti\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "pong_rl",
+    "train",
+    "configs/smoke.json",
+    "results/runs/smoke-17"
+  ],
+  "checkpoints": [
+    {
+      "path": "recovery-1.pt",
+      "step": 1024,
+      "sha256": "f6ca2319228c4d7d1a2639f5c6b4dde322dd1742fd34dd6148bc903189032eab",
+      "size": 180405,
+      "generation": 5
+    },
+    {
+      "path": "recovery-0.pt",
+      "step": 768,
+      "sha256": "19b8d9f568f97d778f5dce18277511e7cb8feca9ae42733b43e227e35e1a15c7",
+      "size": 176309,
+      "generation": 4
+    }
+  ],
+  "status": "completed",
+  "ended": "2026-12-08T09:00:43.530884+00:00"
+}
